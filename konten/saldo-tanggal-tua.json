@@ -1,0 +1,132 @@
+{
+ "style": "style-07",
+ "story": "saldo-tanggal-tua",
+ "caption_cps": 13.3,
+ "cta": {
+  "mode": "terbuka",
+  "kata": "KOPI / BEKAL"
+ },
+ "footer": "Dosenku • cerita fiksi • angka ilustrasi, bukan nasihat keuangan",
+ "voices": {
+  "narator": "elevenlabs:RbNgJzKAV7jpYJNtCBpj"
+ },
+ "voice_speed": {
+  "narator": 1.0
+ },
+ "voice_note": "ElevenLabs voice Citra (RbNgJzKAV7jpYJNtCBpj), model eleven_v4",
+ "hitungan_ilustrasi": "kiriman Rp1.500.000; bocor = 8x55rb + 12x15rb + 59rb = Rp679.000; bulan berikut hemat (330rb+135rb+59rb) = Rp524.000; saldo tgl 27 = 86rb + 524rb = Rp610.000",
+ "voiceover": [
+  {
+   "text": "Apa yang terjadi kalau kamu bisa lihat saldo semua orang di tanggal tua?",
+   "t0": 0.0
+  },
+  {
+   "text": "Tanggal 27. Kamu masuk kafe dekat kampus, dan di atas kepala setiap orang ada angka saldo.",
+   "tts": "Tanggal dua puluh tujuh. Kamu masuk kafe dekat kampus, dan di atas kepala setiap orang ada angka saldo.",
+   "t0": 5.86
+  },
+  {
+   "text": "Kucing kafe: Rp0. Tapi hidupnya paling tenang.",
+   "tts": "Kucing kafe: nol rupiah. Tapi hidupnya paling tenang.",
+   "t0": 13.91
+  },
+  {
+   "text": "Raka, yang barusan pesan kopi 55 ribu buat story?",
+   "tts": "Raka, yang barusan pesan kopi lima puluh lima ribu buat story?",
+   "t0": 18.24
+  },
+  {
+   "text": "Saldonya Rp12.400.",
+   "tts": "Saldonya dua belas ribu empat ratus.",
+   "t0": 23.15
+  },
+  {
+   "text": "Dimas, yang tiap minggu checkout barang baru? Saldonya nol. Sisanya paylater.",
+   "tts": "Dimas, yang tiap minggu cekout barang baru? Saldonya nol. Sisanya pelater.",
+   "t0": 26.21
+  },
+  {
+   "text": "Sinta, yang tiap hari bawa bekal dan tumbler? Rp740.000. Paling tebal.",
+   "tts": "Sinta, yang tiap hari bawa bekal dan tumbler? Tujuh ratus empat puluh ribu. Paling tebal.",
+   "t0": 32.13
+  },
+  {
+   "text": "Lalu kamu lihat ke atas kepalamu sendiri.",
+   "t0": 39.17
+  },
+  {
+   "text": "Rp86.000. Kiriman masih empat hari lagi.",
+   "tts": "Delapan puluh enam ribu. Kiriman masih empat hari lagi.",
+   "t0": 42.55
+  },
+  {
+   "text": "Malamnya, kamu buka riwayat dompet digitalmu.",
+   "t0": 47.13
+  },
+  {
+   "text": "Kopi susu aren, delapan kali: Rp440.000.",
+   "tts": "Kopi susu aren, delapan kali: empat ratus empat puluh ribu.",
+   "t0": 50.82
+  },
+  {
+   "text": "Ongkir makanan, dua belas kali: Rp180.000.",
+   "tts": "Ongkir makanan, dua belas kali: seratus delapan puluh ribu.",
+   "t0": 55.55
+  },
+  {
+   "text": "Langganan yang lupa dipakai: Rp59.000.",
+   "tts": "Langganan yang lupa dipakai: lima puluh sembilan ribu.",
+   "t0": 60.29
+  },
+  {
+   "text": "Totalnya Rp679.000. Hampir setengah kirimanmu.",
+   "tts": "Totalnya enam ratus tujuh puluh sembilan ribu. Hampir setengah kirimanmu.",
+   "t0": 64.7
+  },
+  {
+   "text": "Bukan karena kamu boros besar. Bocornya halus, tapi tiap hari.",
+   "t0": 70.54
+  },
+  {
+   "text": "Bulan berikutnya, kamu coba cara Sinta.",
+   "t0": 75.65
+  },
+  {
+   "text": "Kopi tetap boleh, tapi cukup dua kali. Sisanya bawa tumbler.",
+   "t0": 78.88
+  },
+  {
+   "text": "Masak bareng anak kos. Langganan yang nganggur kamu matikan.",
+   "t0": 83.69
+  },
+  {
+   "text": "Tanggal 27 lagi. Kamu masuk kafe yang sama.",
+   "tts": "Tanggal dua puluh tujuh lagi. Kamu masuk kafe yang sama.",
+   "t0": 88.66
+  },
+  {
+   "text": "Labelmu: Rp610.000.",
+   "tts": "Labelmu: enam ratus sepuluh ribu.",
+   "t0": 93.17
+  },
+  {
+   "text": "Raka mendekat. Labelnya tinggal Rp9.800. Kamu traktir dia air putih.",
+   "tts": "Raka mendekat. Labelnya tinggal sembilan ribu delapan ratus. Kamu traktir dia air putih.",
+   "t0": 96.0
+  },
+  {
+   "text": "Tapi lalu labelmu berganti: saldo waktu skripsi, 41 hari.",
+   "tts": "Tapi lalu labelmu berganti: saldo waktu skripsi, empat puluh satu hari.",
+   "t0": 103.06
+  },
+  {
+   "text": "Yang ini juga bisa diatur. Rapikan kerangkanya dulu di Dosenku, gratis untuk mulai.",
+   "t0": 108.7
+  },
+  {
+   "text": "Kamu tim kopi 55 ribu atau tim bekal? Tulis di komen.",
+   "tts": "Kamu tim kopi lima puluh lima ribu, atau tim bekal? Tulis di komen.",
+   "t0": 115.34
+  }
+ ]
+}

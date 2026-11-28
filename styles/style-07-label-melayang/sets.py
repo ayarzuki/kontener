@@ -253,7 +253,68 @@ def set_meja():
     return p, dict(w=w, h=h, horizon=760, floor=h)
 
 
-SETS = dict(lorong=set_lorong, ruang_dosen=set_ruang_dosen, perpus=set_perpus, kos=set_kos, meja=set_meja)
+def set_kafe():
+    w, h, wall_b = 1500, 1920, 1150
+    p = Pen(w, h, K, mode="RGB", bg=(0, 0, 0))
+    _grad(p, (0, 0, w, wall_b), (236, 220, 196), (222, 202, 174))
+    _grad(p, (0, 0, w, 220), (120, 84, 60), (150, 108, 78))
+    # dinding bata di kiri
+    p.rect((0, 260, 640, wall_b), (178, 96, 70), 0, None)
+    for r in range(int((wall_b - 260) // 44)):
+        y = 260 + r * 44
+        off = 0 if r % 2 else 60
+        for c in range(-1, 6):
+            x = c * 120 + off
+            if x + 4 >= 636:
+                continue
+            p.rect((max(0, x + 4), y + 4, min(x + 116, 636), y + 40), (196, 112, 82) if (r + c) % 3 else (184, 102, 74),
+                   4, None)
+    _window(p, (90, 360, 520, 840))
+    p.rect((80, 840, 530, 870), (120, 84, 60), 4, INK, 3)
+    # papan menu
+    p.rect((860, 300, 1420, 640), (40, 44, 40), 12, (120, 84, 60), 10)
+    p.text((1140, 350), "MENU", 40, (250, 240, 210))
+    rows = [("Kopi susu aren", "55K"), ("Americano", "35K"), ("Teh manis", "15K"), ("Air putih", "GRATIS")]
+    for i, (a_, b_) in enumerate(rows):
+        y = 420 + i * 54
+        p.text((900, y), a_, 28, (240, 236, 220), anchor="lm", name="Medium")
+        p.text((1380, y), b_, 28, (250, 210, 110), anchor="rm")
+    # meja bar
+    p.rect((800, 880, w + 10, 920), (120, 80, 52), 6, INK, 4)
+    p.rect((820, 918, w + 10, wall_b), (90, 120, 116), 0, INK, 4)
+    for x in range(860, w, 90):
+        p.line([(x, 930), (x, wall_b - 12)], (78, 106, 102), 6, caps=False)
+    p.rect((960, 740, 1160, 880), (200, 206, 214), 14, INK, 4)  # mesin kopi
+    p.rect((990, 770, 1130, 820), (60, 64, 72), 6, INK, 3)
+    for x in (1010, 1090):
+        p.rect((x, 820, x + 24, 856), (90, 94, 100), 4, INK, 3)
+    p.rect((1240, 800, 1360, 880), (60, 64, 72), 8, INK, 4)  # kasir
+    for i, x in enumerate((860, 900, 1200)):
+        p.poly([(x, 880), (x + 30, 880), (x + 26, 840), (x + 4, 840)], (250, 248, 242), INK, 3)
+    _floor(p, w, wall_b, h, 760, w / 2, (196, 150, 110), (176, 128, 90), (160, 116, 80))
+    p.line([(0, wall_b), (w, wall_b)], INK, 5, caps=False)
+    for lx in (300, 1000, 1300):
+        p.line([(lx, 0), (lx, 170)], INK, 4, caps=False)
+        p.poly([(lx - 50, 230), (lx + 50, 230), (lx + 30, 170), (lx - 30, 170)], (40, 40, 44), INK, 4)
+        _glow(p, lx, 280, 200, 160, (255, 220, 160), 110, 46)
+    _glow(p, 750, wall_b + 300, 520, 140, (255, 220, 170), 60, 50)
+    return p, dict(w=w, h=h, horizon=760, floor=wall_b)
+
+
+def meja_kafe():
+    p = _prop_pen(360, 360)
+    p.ell((-150, -300, 150, -262), (150, 104, 68), INK, 5)
+    p.rect((-150, -290, 150, -268), (150, 104, 68), 0, None)
+    p.arc((-150, -300, 150, -262), 0, 180, INK, 5)
+    p.rect((-14, -270, 14, -30), (60, 60, 64), 4, INK, 4)
+    p.ell((-80, -40, 80, -10), (60, 60, 64), INK, 4)
+    p.poly([(-70, -322), (-40, -322), (-44, -290), (-66, -290)], (250, 248, 242), INK, 3)
+    p.rect((40, -300, 110, -290), (40, 44, 52), 3, INK, 2)
+    return p.done(2)
+
+
+SETS = dict(lorong=set_lorong, ruang_dosen=set_ruang_dosen, perpus=set_perpus, kos=set_kos, meja=set_meja,
+            kafe=set_kafe)
 
 
 def build(name):

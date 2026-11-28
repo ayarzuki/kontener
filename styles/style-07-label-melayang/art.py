@@ -140,6 +140,8 @@ def look(**kw):
 def tag_anchor_y(lk):
     """Jarak (unit, negatif) dari kaki ke puncak kepala + rambut, untuk posisi label."""
     d = dict(lk)
+    if d.get("jenis") == "kucing":
+        return -330
     top = HEAD_Y - HEAD_R
     extra = {"hijab": 30, "pendek": 26, "keriting": 30, "sanggul": 52, "kuncir": 8, "topi": 34}.get(d.get("rambut"), 6)
     return top - extra
@@ -156,6 +158,10 @@ POSES = {
     "kertas": ([(-74, -335), (-84, -262), (-52, -268)], [(74, -335), (84, -262), (52, -268)]),
     "dagu": ([(-74, -335), (-70, -252), (42, -262)], [(74, -335), (92, -300), (36, -372)]),
     "ketik": ([(-74, -335), (-92, -250), (-56, -214)], [(74, -335), (92, -250), (56, -214)]),
+    "kopi": ([(-74, -335), (-96, -258), (-92, -188)], [(74, -335), (98, -262), (46, -286)]),
+    "gelas": ([(-74, -335), (-96, -258), (-92, -188)], [(74, -335), (98, -262), (46, -286)]),
+    "tumbler": ([(-74, -335), (-96, -258), (-92, -188)], [(74, -335), (98, -262), (46, -286)]),
+    "bekal": ([(-74, -335), (-86, -258), (-58, -252)], [(74, -335), (86, -258), (58, -252)]),
 }
 
 
@@ -278,10 +284,49 @@ def _face(p, cx, cy, face, blink, skin):
                4)
 
 
+def _kucing(bulu, face, blink):
+    """Kucing duduk menghadap kamera, kanvas & jangkar sama dengan tokoh."""
+    p = Pen(CW, CH, M * SS, ox=AX, oy=AY)
+    sh = p.layer()
+    sh.ell((-110, -18, 110, 16), (0, 0, 0, 70), None)
+    sh.im = sh.im.filter(ImageFilter.GaussianBlur(8 * p.k))
+    p.im.alpha_composite(sh.im)
+    dark = shade(bulu, 0.72)
+    p.line([(70, -20), (130, -40), (140, -110), (112, -150)], INK, 26)
+    p.line([(70, -20), (130, -40), (140, -110), (112, -150)], bulu, 18)
+    p.ell((-92, -200, 92, 0), bulu, INK, 5)
+    p.ell((-46, -150, 46, -10), (252, 236, 214), None)
+    for sx in (-1, 1):
+        p.ell((sx * 44 - 26, -34, sx * 44 + 26, 4), bulu, INK, 4)
+    cy = -246
+    for sx in (-1, 1):
+        p.poly([(sx * 30, cy - 62), (sx * 78, cy - 104), (sx * 82, cy - 34)], bulu, INK, 5)
+        p.poly([(sx * 44, cy - 60), (sx * 72, cy - 86), (sx * 74, cy - 46)], (240, 170, 170), None)
+    p.ell((-92, cy - 76, 92, cy + 70), bulu, INK, 5)
+    for i in (-1, 0, 1):
+        p.line([(i * 22, cy - 74), (i * 18, cy - 46)], dark, 7)
+    closed = blink or face in ("senang", "merem", "bangga")
+    for sx in (-1, 1):
+        if closed:
+            p.arc((sx * 34 - 16, cy - 12, sx * 34 + 16, cy + 14), 200, 340, INK, 6)
+        else:
+            p.ell((sx * 34 - 10, cy - 14, sx * 34 + 10, cy + 12), INK, None)
+            p.circ(sx * 34 + 3, cy - 6, 3, WHITE, None)
+    p.poly([(-9, cy + 22), (9, cy + 22), (0, cy + 32)], (230, 120, 130), INK, 3)
+    p.arc((-18, cy + 22, 2, cy + 44), 20, 160, INK, 4)
+    p.arc((-2, cy + 22, 18, cy + 44), 20, 160, INK, 4)
+    for sx in (-1, 1):
+        for dy in (-6, 8):
+            p.line([(sx * 40, cy + 28 + dy * 0.3), (sx * 104, cy + 20 + dy)], INK, 3)
+    return p.done(M)
+
+
 @lru_cache(maxsize=None)
 def orang(lk, face="datar", pose="turun", blink=False):
     """Tokoh kepala bulat. lk = look(...). Kanvas CW x CH unit, kaki di (AX, AY)."""
     d = dict(lk)
+    if d.get("jenis") == "kucing":
+        return _kucing(d.get("bulu", (232, 150, 70)), face, blink)
     skin = SKINS[d.get("kulit", 1)]
     rambut = d.get("rambut", "pendek")
     hcol = d.get("warna_rambut", (44, 34, 30))
@@ -392,6 +437,24 @@ def orang(lk, face="datar", pose="turun", blink=False):
     if pose == "hp":
         p.rect((-30, -318, 30, -228), (30, 32, 40), 10, INK, 4)
         p.rect((-24, -310, 24, -238), (120, 220, 210), 6, None)
+        arm(L)
+        arm(R)
+    elif pose in ("kopi", "gelas", "tumbler"):
+        if pose == "kopi":
+            p.poly([(22, -330), (70, -330), (64, -262), (28, -262)], (250, 248, 242), INK, 4)
+            p.rect((18, -344, 74, -326), (110, 70, 44), 5, INK, 4)
+            p.rect((26, -312, 66, -288), (176, 120, 72), 3, None)
+        elif pose == "gelas":
+            p.poly([(24, -328), (68, -328), (62, -262), (30, -262)], (214, 238, 250), INK, 4)
+            p.poly([(28, -306), (64, -306), (62, -264), (30, -264)], (170, 214, 240), None)
+        else:
+            p.rect((26, -362, 66, -258), TEAL_L, 12, INK, 4)
+            p.rect((26, -376, 66, -350), (60, 64, 72), 6, INK, 4)
+        arm(R)
+    elif pose == "bekal":
+        p.rect((-74, -300, 74, -232), (120, 190, 120), 10, INK, 4)
+        p.rect((-80, -312, 80, -292), (90, 160, 96), 8, INK, 4)
+        p.line([(-74, -266), (74, -266)], (90, 160, 96), 4, caps=False)
         arm(L)
         arm(R)
     elif pose == "kertas":
@@ -512,15 +575,16 @@ def layar(kind, data, n):
                 p.text((x0 + 24, y + 64 + j * 38), ln, 28, INK, anchor="lm", name="Medium")
             y += hh + 18
     elif kind == "notif":
-        title, msgs = data
+        title, msgs = data[0], data[1]
+        tanggal, jam = (data[2], data[3]) if len(data) > 3 else ("Sabtu, 14 Juni", "21.07")
         im = vgrad(int(PHW * k), int(PHH * k), (44, 60, 120), (150, 90, 130)).convert("RGBA")
         m = Image.new("L", im.size, 0)
         ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), int(70 * k), fill=255)
         im.putalpha(m)
         p.im.alpha_composite(im)
         _screen_base(p, "", dark=True, app=False)
-        p.text((PHW / 2, 190), "Sabtu, 14 Juni", 28, WHITE, name="Medium")
-        p.text((PHW / 2, 290), "21.07", 120, WHITE)
+        p.text((PHW / 2, 190), tanggal, 28, WHITE, name="Medium")
+        p.text((PHW / 2, 290), jam, 120, WHITE)
         y = 420
         for i, (who, msg, col) in enumerate(msgs[:n]):
             lines = _wrap(p, msg, 25, 470)
@@ -585,6 +649,31 @@ def layar(kind, data, n):
             p.text((182, y + 177), "doi.org/10.xxxx/…", 20, (120, 128, 130), anchor="lm", name="Medium")
             p.text((PHW - 60, y + 177), "Cek", 24, TEAL, anchor="rm")
             y += 254
+    elif kind == "dompet":
+        saldo, items, tot_label, tot = data
+        p.rect((0, 0, PHW, PHH), (244, 245, 248), 70, None)
+        _screen_base(p, "", app=False)
+        p.rect((0, 88, PHW, 330), (44, 52, 64), 0, None)
+        p.rect((40, 116, 96, 160), (240, 190, 80), 10, None)
+        p.rect((40, 116, 96, 128), (200, 150, 50), 4, None)
+        p.text((112, 138), "Dompet digital", 28, WHITE, anchor="lm")
+        p.text((40, 206), "Saldo", 22, (190, 200, 210), anchor="lm", name="Medium")
+        p.text((40, 262), saldo, 58, WHITE, anchor="lm")
+        p.text((40, 372), "Riwayat bulan ini", 26, INK, anchor="lm")
+        y = 404
+        for i, it in enumerate(items[:n]):
+            lab, sub, amt, col = it if len(it) == 4 else (it[0], None, it[1], it[2])
+            p.rect((30, y, PHW - 30, y + 112), WHITE, 20, (222, 226, 232), 3)
+            p.circ(84, y + 56, 30, col, None)
+            p.text((130, y + (40 if sub else 56)), lab, 24, INK, anchor="lm")
+            if sub:
+                p.text((130, y + 76), sub, 22, (120, 126, 134), anchor="lm", name="Medium")
+            p.text((PHW - 50, y + 56), amt, 27, RED, anchor="rm")
+            y += 128
+        if n > len(items) and tot_label:
+            p.rect((30, y + 10, PHW - 30, y + 140), (255, 232, 228), 22, RED, 4)
+            p.text((60, y + 52), tot_label, 25, (150, 40, 30), anchor="lm", name="Medium")
+            p.text((60, y + 102), tot, 44, RED, anchor="lm")
     return p.done(2)
 
 

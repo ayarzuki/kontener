@@ -279,7 +279,8 @@ class Renderer:
                 if n <= lim:
                     tier = tr
                     break
-            return c["fmt"].format(n), tier, bump
+            nt = f"{n:,}".replace(",", ".") if c.get("ribuan") else n
+            return c["fmt"].format(nt), tier, bump
         ks = tg["keys"]
         txt, tier, bump = ks[0][1], ks[0][2] if len(ks[0]) > 2 else "emas", 0.0
         for k in ks:
@@ -318,6 +319,9 @@ class Renderer:
             if sc <= 0.02 or sx < -40 or sx > W + 40:
                 continue
             im = self.scaled(("label", txt, tier, tg.get("size", 46)), sc / art.M)
+            if im.width > W - 36:  # label panjang: perkecil supaya muat di layar
+                sc *= (W - 36) / im.width
+                im = self.scaled(("label", txt, tier, tg.get("size", 46)), sc / art.M)
             ph = (zlib.crc32(str(a.get("id", "x")).encode()) % 100) / 100 * 6.28
             bob = math.sin(t * 2.3 + ph) * 5
             gap = 36 * max(sz, 0.62)
@@ -531,7 +535,8 @@ class Renderer:
 
     def overlay(self, base, t):
         base.paste((8, 6, 10), (0, 0, W, H), self.vig)
-        foot = "cerita fiksi" if self.kepo else self.cta.get("footer", "Dosenku • cerita fiksi • dosenku.biz.id")
+        foot = self.cfg.get("footer") or ("cerita fiksi" if self.kepo else
+                                           self.cta.get("footer", "Dosenku • cerita fiksi • dosenku.biz.id"))
         d = ImageDraw.Draw(base)
         d.text((W / 2, 1872), foot, font=art.F(26, "Medium"), fill=(235, 230, 222), anchor="mm",
                stroke_width=3, stroke_fill=(30, 26, 24))
