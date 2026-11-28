@@ -11,7 +11,7 @@ Suara: di "voices", ID Fish Audio biasa, atau "elevenlabs:<voice_id>" untuk Elev
 API key dari environment variable FISH_AUDIO_API_KEY / ELEVENLABS_API_KEY, atau file
 ~/.config/kontener/fish.env / elevenlabs.env (isi: NAMA_KEY=...). Jangan simpan key di repo.
 
-Sinkron otomatis (default untuk style-06, atau --sync): durasi asli tiap kalimat diukur, "t0"/"dur"
+Sinkron otomatis (default untuk style-06 & style-07, atau --sync): durasi asli tiap kalimat diukur, "t0"/"dur"
 di JSON digeser supaya pas, video dirender ulang (build.py), lalu suara ditempel tanpa dipercepat.
 
 Alur:
@@ -266,6 +266,9 @@ def trim(src, dst):
     return dst
 
 
+AUTO_SYNC = ("style-06", "style-07")  # style yang timing ceritanya mengikuti t0/dur narasi
+
+
 def retime(cfg, durs, min_gap=0.25, tail=1.8):
     """Geser t0 tiap kalimat narasi sesuai durasi asli; jeda antar kalimat dari naskah dipertahankan."""
     vo = cfg["voiceover"]
@@ -294,7 +297,7 @@ def main():
     ap.add_argument("--regen", action="store_true", help="buat ulang semua audio walau sudah ada")
     ap.add_argument("--repick", action="store_true", help="pilih ulang suara otomatis")
     ap.add_argument("--audio-dir", help="pakai file audio yang sudah ada (urut nama: 01, 02, ...) alih-alih TTS")
-    ap.add_argument("--sync", action="store_true", help="sesuaikan timing video ke durasi suara (default style-06)")
+    ap.add_argument("--sync", action="store_true", help="sesuaikan timing video ke durasi suara (default style-06/07)")
     ap.add_argument("--no-sync", action="store_true", help="jangan render ulang video")
     ap.add_argument("--fake-tts", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
@@ -361,7 +364,7 @@ def main():
         print(f"\nAudio tersimpan di {vdir}\nffmpeg tidak ditemukan, jadi belum ditempel ke video. "
               "Install ffmpeg (winget install Gyan.FFmpeg) lalu jalankan ulang perintah yang sama.")
         return
-    sync = (a.sync or (cfg.get("style") == "style-06" and not a.video)) and not a.no_sync and cfg.get("voiceover")
+    sync = (a.sync or (cfg.get("style") in AUTO_SYNC and not a.video)) and not a.no_sync and cfg.get("voiceover")
     if sync:
         print("Menyamakan timing video dengan durasi suara ...")
         for c in clips:

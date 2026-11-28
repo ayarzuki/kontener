@@ -30,7 +30,7 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 - API key Fish Audio ada di env `FISH_AUDIO_API_KEY` (atau `~/.config/kontener/fish.env`); ElevenLabs di env
   `ELEVENLABS_API_KEY` (atau `~/.config/kontener/elevenlabs.env`).
   **Jangan pernah** mencetak, menyalin, atau meng-commit key.
-- Style-06: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
+- Style-06 & style-07: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
   video, lalu menempel suara (satu perintah, tanpa atur timing manual). `--no-sync` untuk mematikan.
 - Sandbox Claude tidak bisa mengunduh dari server ElevenLabs. Jalur paling simpel: Claude siapkan video + JSON
   (push + sinkron ke laptop), Zuki jalankan satu perintah `python voice.py konten\<nama>.json` di PowerShell.
@@ -53,6 +53,10 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 - `styles/style-06-kartun-flat/` — gaya gambar explainer "money mindset" vektor flat: rumus diketik, angka berhitung,
   stempel istilah, pita subtitle karaoke. Gaya visual saja: jumlah tokoh & alur bebas, ditulis di `cerita/<nama>.py`
   (`build(ctx)` → elemen, potongan, durasi). Render cepat (±30 dtk).
+- `styles/style-07-label-melayang/` — cerita "Apa yang terjadi kalau kamu bisa lihat … semua orang?": tokoh kepala
+  bulat dengan label emas melayang di atas kepala, kamera bergerak, 60 fps, subtitle 1–2 kata, CTA pancing komentar
+  (`"cta": {"mode": "kepo"|"terbuka"}`). Resep dari video viral "gaji kantor"; `build.py` mencetak "Cek resep viral"
+  (semua harus [OK]). Cerita di `cerita/<nama>.py`. Render ±25 ms/frame. Panduan: README di folder itu.
 - `output/` — hasil render, tidak masuk git.
 
 ## Alur membuat video baru
@@ -63,9 +67,9 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 2. Salin JSON contoh dari style yang dipakai (`gta-vi.json` / `_template.json` untuk style-01,
    `sidang-skripsi.json` untuk style-02, `sejarah-rujukan.json` untuk style-03, `lofi-bab2.json` untuk style-04,
    `malam-bimbingan.json` / `anthropic-turun.json` untuk style-05, `mindset-es-teh.json` / `bocor-halus.json` untuk
-   style-06), isi kontennya. Style-05/06 juga butuh file cerita baru.
+   style-06, `progres-angkatan.json` untuk style-07), isi kontennya. Style-05/06/07 juga butuh file cerita baru.
 3. `--preview`, **lihat PNG-nya** (teks tidak boleh tabrakan/terpotong), baru render penuh.
-4. Kalau perlu suara: isi `voiceover` (style-01/03/04/05/06) atau pakai `lines` (+ `tts`, `extra_voiceover`) untuk style-02,
+4. Kalau perlu suara: isi `voiceover` (style-01/03/04/05/06/07) atau pakai `lines` (+ `tts`, `extra_voiceover`) untuk style-02,
    lalu `voice.py`. Pastikan tidak ada peringatan "kalimat … > slot"; kalau ada, padatkan teks atau naikkan
    `voice_speed`.
 5. Commit + push (lihat bagian Git).

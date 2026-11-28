@@ -45,6 +45,14 @@ def _init(cfg, style_dir):
     _R = _STYLE.Renderer(cfg)
 
 
+def _report():
+    """Cetak laporan cek resep (style yang punya `cek_viral`, mis. style-07)."""
+    if hasattr(_R, "cek_viral"):
+        print("Cek resep viral:")
+        for line in _R.cek_viral():
+            print("  " + line)
+
+
 def _render_scene(args):
     si, outdir = args
     name, T = _R.scenes[si]
@@ -82,6 +90,7 @@ def main():
 
     if a.preview:
         _init(cfg, str(style_dir))
+        _report()
         from PIL import Image
         pdir = outdir / f"{slug}-preview"
         pdir.mkdir(exist_ok=True)
@@ -97,6 +106,7 @@ def main():
     work = outdir / f".{slug}-scenes"
     work.mkdir(exist_ok=True)
     _init(cfg, str(style_dir))
+    _report()
     n = len(_R.scenes)
     total = _R.total / _STYLE.FPS
     cuts = _R.cut_times()

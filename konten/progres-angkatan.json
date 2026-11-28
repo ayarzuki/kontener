@@ -1,0 +1,161 @@
+{
+ "style": "style-07",
+ "story": "progres-angkatan",
+ "caption_cps": 13.3,
+ "cta": {
+  "mode": "kepo",
+  "kata": "SKRIPSI",
+  "footer": "Dosenku • cerita fiksi • dosenku.biz.id"
+ },
+ "voices": {
+  "narator": "elevenlabs:RbNgJzKAV7jpYJNtCBpj"
+ },
+ "voice_speed": {
+  "narator": 1.0
+ },
+ "voice_note": "ElevenLabs voice Citra (RbNgJzKAV7jpYJNtCBpj), model eleven_v4",
+ "voiceover": [
+  {
+   "text": "Apa yang terjadi kalau kamu bisa lihat progres skripsi semua orang di angkatanmu?",
+   "t0": 0.0
+  },
+  {
+   "text": "Senin pagi, kamu masuk kampus. Di atas kepala setiap orang, ada label yang melayang.",
+   "t0": 6.54
+  },
+  {
+   "text": "Pak Satpam: sudah lulus, tahun 2009.",
+   "tts": "Pak Satpam: sudah lulus, tahun dua ribu sembilan.",
+   "t0": 13.16
+  },
+  {
+   "text": "Kamu kucek mata. Labelnya masih ada.",
+   "t0": 17.14
+  },
+  {
+   "text": "Lalu kamu lihat ke atas kepalamu sendiri.",
+   "t0": 20.15
+  },
+  {
+   "text": "BAB 1. Padahal ini semester tujuh.",
+   "tts": "Bab satu. Padahal ini semester tujuh.",
+   "t0": 23.58
+  },
+  {
+   "text": "Di grup angkatan, semua bilang: santai, aku juga belum mulai.",
+   "t0": 26.76
+  },
+  {
+   "text": "Tapi label Raka? BAB 4.",
+   "tts": "Tapi label Raka? Bab empat.",
+   "t0": 31.65
+  },
+  {
+   "text": "Sinta yang tiap hari ngeluh capek? Sudah SEMPRO.",
+   "tts": "Sinta yang tiap hari ngeluh capek? Sudah sempro.",
+   "t0": 33.98
+  },
+  {
+   "text": "Dimas yang tiap malam mabar? Judulnya sudah ACC.",
+   "tts": "Dimas yang tiap malam mabar? Judulnya sudah a ce ce.",
+   "t0": 37.89
+  },
+  {
+   "text": "Satu angkatan diam-diam lari. Cuma kamu yang masih di garis start.",
+   "t0": 42.15
+  },
+  {
+   "text": "Siangnya, kamu bimbingan.",
+   "t0": 47.56
+  },
+  {
+   "text": "Di atas kepala Bu Ratna, ada label lain: KESABARAN 100%.",
+   "tts": "Di atas kepala Bu Ratna, ada label lain: kesabaran, seratus persen.",
+   "t0": 49.74
+  },
+  {
+   "text": "Datanya mana? Belum, Bu.",
+   "t0": 55.13
+  },
+  {
+   "text": "Rujukannya dari mana? Dari blog, Bu.",
+   "t0": 57.28
+  },
+  {
+   "text": "Judulnya kok mirip punya kakak tingkat?",
+   "t0": 60.34
+  },
+  {
+   "text": "Bu Ratna cuma bilang: minggu depan, ya.",
+   "t0": 63.62
+  },
+  {
+   "text": "Lalu Raka masuk. Labelnya langsung penuh lagi.",
+   "t0": 66.9
+  },
+  {
+   "text": "Kok bisa?",
+   "t0": 70.66
+  },
+  {
+   "text": "Di perpustakaan, kamu intip laptop Raka.",
+   "t0": 71.79
+  },
+  {
+   "text": "Dia nggak nyuruh orang ngerjain. Dia cuma nyiapin semuanya sebelum bimbingan.",
+   "t0": 75.1
+  },
+  {
+   "text": "Malamnya, kamu coba aplikasi yang sama.",
+   "t0": 81.33
+  },
+  {
+   "text": "Kamu ketik topikmu. Keluar ide judul yang bisa kamu pilih.",
+   "t0": 84.57
+  },
+  {
+   "text": "Kerangka Bab 1 sampai 5 langsung kebayang.",
+   "tts": "Kerangka bab satu sampai lima langsung kebayang.",
+   "t0": 89.23
+  },
+  {
+   "text": "Rujukannya jurnal ber-DOI, bisa kamu cek sendiri.",
+   "tts": "Rujukannya jurnal ber-de-o-i, bisa kamu cek sendiri.",
+   "t0": 93.14
+  },
+  {
+   "text": "Tiap malam kamu tetap nulis sendiri. Labelmu mulai naik.",
+   "t0": 97.4
+  },
+  {
+   "text": "Bimbingan berikutnya, kamu datang bawa jawaban.",
+   "t0": 102.06
+  },
+  {
+   "text": "Label Bu Ratna nggak turun sedikit pun.",
+   "t0": 105.89
+  },
+  {
+   "text": "Dia cuma bilang: nah, gini dong. Lanjut.",
+   "t0": 109.12
+  },
+  {
+   "text": "Labelmu berubah: SIAP SEMPRO.",
+   "tts": "Labelmu berubah: siap sempro.",
+   "t0": 112.48
+  },
+  {
+   "text": "Grup angkatan langsung rame. Kok cepet banget? Pakai apa?",
+   "t0": 115.06
+  },
+  {
+   "text": "Label di atas kepalamu sekarang apa? Tulis di komen.",
+   "t0": 119.8
+  },
+  {
+   "text": "Mau tau nama aplikasinya? Komen SKRIPSI, nanti aku kirim link-nya.",
+   "tts": "Mau tau nama aplikasinya? Komen skripsi, nanti aku kirim link-nya.",
+   "t0": 124.11
+  }
+ ]
+}
