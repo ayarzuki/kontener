@@ -96,6 +96,8 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
   karakter berhak cipta. `voice.py` punya filter `AVOID`, tapi tetap cek judul suara yang dipilih.
 - ElevenLabs: tulis `"voices": {"narator": "elevenlabs:<voice_id>"}`, model di `"tts_model"` (default `eleven_v4`,
   turun otomatis ke v3/multilingual_v2). Suara Citra (wanita muda, Indonesia) = `elevenlabs:RbNgJzKAV7jpYJNtCBpj`.
+  Suara honeypie (wanita muda, Indonesia, ramah) = `elevenlabs:3AwU3nHsI4YWeBJbz6yn` — pilihan Zuki untuk narasi
+  style-07 (progres-angkatan, saldo-tanggal-tua). Voice Library tidak bisa dipakai via API di akun free tier.
 - Suara yang sudah dipakai & aman: narator `248cf6d6ff744c2ba09d379de5c118ae` (Toren),
   wanita `d36af9647ef647118c64b23b97087838` (Narator Indonesia),
   pria paruh baya `6d7909c639cc40499a4e9f8ed219136d` (Agus Iki),

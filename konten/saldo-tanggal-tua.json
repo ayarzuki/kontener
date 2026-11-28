@@ -9,12 +9,12 @@
  },
  "footer": "Dosenku • cerita fiksi • angka ilustrasi, bukan nasihat keuangan",
  "voices": {
-  "narator": "elevenlabs:RbNgJzKAV7jpYJNtCBpj"
+  "narator": "elevenlabs:3AwU3nHsI4YWeBJbz6yn"
  },
  "voice_speed": {
   "narator": 1.0
  },
- "voice_note": "ElevenLabs voice Citra (RbNgJzKAV7jpYJNtCBpj), model eleven_v4",
+ "voice_note": "ElevenLabs voice honeypie (3AwU3nHsI4YWeBJbz6yn, wanita muda, Indonesia, library voice), model eleven_v4",
  "hitungan_ilustrasi": "kiriman Rp1.500.000; bocor = 8x55rb + 12x15rb + 59rb = Rp679.000; bulan berikut hemat (330rb+135rb+59rb) = Rp524.000; saldo tgl 27 = 86rb + 524rb = Rp610.000",
  "voiceover": [
   {

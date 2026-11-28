@@ -9,12 +9,12 @@
   "footer": "Dosenku • cerita fiksi • dosenku.biz.id"
  },
  "voices": {
-  "narator": "elevenlabs:RbNgJzKAV7jpYJNtCBpj"
+  "narator": "elevenlabs:3AwU3nHsI4YWeBJbz6yn"
  },
  "voice_speed": {
   "narator": 1.0
  },
- "voice_note": "ElevenLabs voice Citra (RbNgJzKAV7jpYJNtCBpj), model eleven_v4",
+ "voice_note": "ElevenLabs voice honeypie (3AwU3nHsI4YWeBJbz6yn, wanita muda, Indonesia, library voice), model eleven_v4",
  "voiceover": [
   {
    "text": "Apa yang terjadi kalau kamu bisa lihat progres skripsi semua orang di angkatanmu?",
