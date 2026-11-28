@@ -122,7 +122,11 @@ def build(ctx):
         ("Kamu", "syukurlah, kirain cuma aku", (40, 120, 60)))))
     shots.append(S("grup", L(6), "meja", [(650, 960, 1.0), (650, 960, 1.05)],
                    ui=[dict(kind="hp", screen=chat1, rot=-3, s=0.56, push=0.03,
-                            n=[(L(6), 0), (L(6, 0.15), 1), (L(6, 0.42), 2), (L(6, 0.66), 3), (L(6, 0.86), 4)])]))
+                            n=[(L(6), 0), (L(6, 0.15), 1), (L(6, 0.42), 2)])]))
+    # potong ke dekat (punch-in) supaya shot tidak > 5 dtk
+    shots.append(S("grup-dekat", L(6, 0.55), "meja", [(600, 900, 1.15), (620, 880, 1.22)],
+                   ui=[dict(kind="hp", screen=chat1, rot=2, s=0.68, push=0.04, enter=False, y=900,
+                            n=[(L(6, 0.55), 2), (L(6, 0.66), 3), (L(6, 0.86), 4)])]))
     # ================================================================== 7-9. reveal teman
     shots.append(S("raka", L(7), "lorong", [(520, 1250, 1.7), (520, 1270, 1.95)],
                    [A("e1", E1, 260, 1330, "datar", "turun", T("BAB 2")),
