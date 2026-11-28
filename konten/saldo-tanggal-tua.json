@@ -2,7 +2,7 @@
   "style": "style-07",
   "story": "saldo-tanggal-tua",
   "caption_cps": 13.3,
-  "backsound": false,
+  "backsound": true,
   "cta": {
     "mode": "terbuka",
     "kata": "KOPI / BEKAL"
@@ -11,171 +11,172 @@
   "voices": {
     "narator": "elevenlabs:3AwU3nHsI4YWeBJbz6yn"
   },
-  "voice_speed": {
-    "narator": 1.0
-  },
+  "voice_speed": 1.2,
   "voice_note": "ElevenLabs voice honeypie (3AwU3nHsI4YWeBJbz6yn, wanita muda, Indonesia, library voice), model eleven_v4",
   "hitungan_ilustrasi": "kiriman Rp1.500.000; bocor = 8x55rb + 12x15rb + 59rb = Rp679.000; bulan berikut hemat (330rb+135rb+59rb) = Rp524.000; saldo tgl 27 = 86rb + 524rb = Rp610.000",
   "voiceover": [
     {
       "text": "Apa yang terjadi kalau kamu bisa lihat saldo semua orang di tanggal tua?",
       "t0": 0.0,
-      "dur": 4.51,
-      "max": 4.85
+      "dur": 3.75,
+      "max": 3.75
     },
     {
       "text": "Tanggal 27. Kamu masuk kafe dekat kampus, dan di atas kepala setiap orang ada angka saldo.",
       "tts": "Tanggal dua puluh tujuh. Kamu masuk kafe dekat kampus, dan di atas kepala setiap orang ada angka saldo.",
-      "t0": 4.95,
-      "dur": 7.79,
-      "max": 8.0
+      "t0": 3.85,
+      "dur": 5.92,
+      "max": 5.92
     },
     {
       "text": "Kucing kafe: Rp0. Tapi hidupnya paling tenang.",
       "tts": "Kucing kafe: nol rupiah. Tapi hidupnya paling tenang.",
-      "t0": 13.05,
-      "dur": 4.86,
-      "max": 5.11
+      "t0": 9.87,
+      "dur": 3.85,
+      "max": 3.85
     },
     {
       "text": "Raka, yang barusan pesan kopi 55 ribu buat story?",
       "tts": "Raka, yang barusan pesan kopi lima puluh lima ribu buat story?",
-      "t0": 18.26,
-      "dur": 3.76,
-      "max": 3.91
+      "t0": 13.82,
+      "dur": 2.99,
+      "max": 2.99
     },
     {
       "text": "Saldonya Rp12.400.",
       "tts": "Saldonya dua belas ribu empat ratus.",
-      "t0": 22.27,
-      "dur": 2.75,
-      "max": 3.0
+      "t0": 16.91,
+      "dur": 2.29,
+      "max": 2.3
     },
     {
       "text": "Dimas, yang tiap minggu checkout barang baru? Saldonya nol. Sisanya paylater.",
       "tts": "Dimas, yang tiap minggu cekout barang baru? Saldonya nol. Sisanya pelater.",
-      "t0": 25.37,
-      "dur": 6.05,
-      "max": 6.3
+      "t0": 19.31,
+      "dur": 4.73,
+      "max": 4.73
     },
     {
       "text": "Sinta, yang tiap hari bawa bekal dan tumbler? Rp740.000. Paling tebal.",
       "tts": "Sinta, yang tiap hari bawa bekal dan tumbler? Tujuh ratus empat puluh ribu. Paling tebal.",
-      "t0": 31.77,
-      "dur": 6.36,
-      "max": 6.6
+      "t0": 24.14,
+      "dur": 4.81,
+      "max": 4.81
     },
     {
       "text": "Lalu kamu lihat ke atas kepalamu sendiri.",
-      "t0": 38.47,
-      "dur": 2.59,
-      "max": 2.8
+      "t0": 29.05,
+      "dur": 2.17,
+      "max": 2.17
     },
     {
       "text": "Rp86.000. Kiriman masih empat hari lagi.",
       "tts": "Delapan puluh enam ribu. Kiriman masih empat hari lagi.",
-      "t0": 41.37,
-      "dur": 4.04,
-      "max": 4.38
+      "t0": 31.32,
+      "dur": 3.11,
+      "max": 3.11
     },
     {
       "text": "Malamnya, kamu buka riwayat dompet digitalmu.",
-      "t0": 45.85,
-      "dur": 3.52,
-      "max": 3.72
+      "t0": 34.53,
+      "dur": 2.86,
+      "max": 2.86
     },
     {
       "text": "Kopi susu aren, delapan kali: Rp440.000.",
       "tts": "Kopi susu aren, delapan kali: empat ratus empat puluh ribu.",
-      "t0": 49.67,
-      "dur": 4.52,
-      "max": 4.72
+      "t0": 37.49,
+      "dur": 3.65,
+      "max": 3.65
     },
     {
       "text": "Ongkir makanan, dua belas kali: Rp180.000.",
       "tts": "Ongkir makanan, dua belas kali: seratus delapan puluh ribu.",
-      "t0": 54.49,
-      "dur": 4.46,
-      "max": 4.67
+      "t0": 41.24,
+      "dur": 3.63,
+      "max": 3.63
     },
     {
       "text": "Langganan yang lupa dipakai: Rp59.000.",
       "tts": "Langganan yang lupa dipakai: lima puluh sembilan ribu.",
-      "t0": 59.26,
-      "dur": 3.49,
-      "max": 3.74
+      "t0": 44.97,
+      "dur": 2.82,
+      "max": 2.82
     },
     {
       "text": "Totalnya Rp679.000. Hampir setengah kirimanmu.",
       "tts": "Totalnya enam ratus tujuh puluh sembilan ribu. Hampir setengah kirimanmu.",
-      "t0": 63.1,
-      "dur": 5.11,
-      "max": 5.36
+      "t0": 47.89,
+      "dur": 4.13,
+      "max": 4.13
     },
     {
       "text": "Bukan karena kamu boros besar. Bocornya halus, tapi tiap hari.",
-      "t0": 68.56,
-      "dur": 5.14,
-      "max": 5.48
+      "t0": 52.12,
+      "dur": 4.19,
+      "max": 4.19
     },
     {
       "text": "Bulan berikutnya, kamu coba cara Sinta.",
-      "t0": 74.14,
-      "dur": 2.8,
-      "max": 3.01
+      "t0": 56.41,
+      "dur": 2.33,
+      "max": 2.33
     },
     {
       "text": "Kopi tetap boleh, tapi cukup dua kali. Sisanya bawa tumbler.",
-      "t0": 77.25,
-      "dur": 4.81,
-      "max": 5.0
+      "t0": 58.84,
+      "dur": 3.92,
+      "max": 3.92
     },
     {
       "text": "Masak bareng anak kos. Langganan yang nganggur kamu matikan.",
-      "t0": 82.35,
-      "dur": 4.26,
-      "max": 4.63
+      "t0": 62.86,
+      "dur": 3.54,
+      "max": 3.54
     },
     {
       "text": "Tanggal 27 lagi. Kamu masuk kafe yang sama.",
       "tts": "Tanggal dua puluh tujuh lagi. Kamu masuk kafe yang sama.",
-      "t0": 87.08,
-      "dur": 3.82,
-      "max": 4.01
+      "t0": 66.5,
+      "dur": 2.78,
+      "max": 2.78
     },
     {
       "text": "Labelmu: Rp610.000.",
       "tts": "Labelmu: enam ratus sepuluh ribu.",
-      "t0": 91.19,
-      "dur": 2.64,
-      "max": 2.89
+      "t0": 69.38,
+      "dur": 2.03,
+      "max": 2.03
     },
     {
       "text": "Raka mendekat. Labelnya tinggal Rp9.800. Kamu traktir dia air putih.",
       "tts": "Raka mendekat. Labelnya tinggal sembilan ribu delapan ratus. Kamu traktir dia air putih.",
-      "t0": 94.18,
-      "dur": 6.17,
-      "max": 6.52
+      "t0": 71.51,
+      "dur": 4.99,
+      "max": 4.99
     },
     {
       "text": "Tapi lalu labelmu berganti: saldo waktu skripsi, 41 hari.",
       "tts": "Tapi lalu labelmu berganti: saldo waktu skripsi, empat puluh satu hari.",
-      "t0": 100.8,
-      "dur": 5.51,
-      "max": 5.71
+      "t0": 76.6,
+      "dur": 4.22,
+      "max": 4.22
     },
     {
       "text": "Yang ini juga bisa diatur. Rapikan kerangkanya dulu di Dosenku, gratis untuk mulai.",
-      "t0": 106.61,
-      "dur": 5.66,
-      "max": 5.96
+      "t0": 80.92,
+      "dur": 4.6,
+      "max": 4.61
     },
     {
       "text": "Kamu tim kopi 55 ribu atau tim bekal? Tulis di komen.",
       "tts": "Kamu tim kopi lima puluh lima ribu, atau tim bekal? Tulis di komen.",
-      "t0": 112.67,
-      "dur": 4.53,
-      "max": 6.23
+      "t0": 85.63,
+      "dur": 3.6,
+      "max": 5.3
     }
-  ]
+  ],
+  "jeda": 0.1,
+  "jeda_dalam": 0.14,
+  "musik_volume": 0.13
 }

@@ -9,11 +9,17 @@ Contoh:
   python voice.py konten/sidang-skripsi.json --list-voices      # lihat suara Indonesia + ID-nya
 
 Suara: di "voices", ID Fish Audio biasa, atau "elevenlabs:<voice_id>" untuk ElevenLabs.
-API key dari environment variable FISH_AUDIO_API_KEY / ELEVENLABS_API_KEY, atau file
-~/.config/kontener/fish.env / elevenlabs.env (isi: NAMA_KEY=...). Jangan simpan key di repo.
+API key dicari berurutan: environment variable FISH_AUDIO_API_KEY / ELEVENLABS_API_KEY, file .env di folder
+repo ini (isi: ELEVENLABS_API_KEY=...; sudah di-.gitignore, JANGAN di-commit), lalu
+~/.config/kontener/fish.env / elevenlabs.env. Key tidak pernah dicetak.
 
 Sinkron otomatis (default untuk style-06 & style-07, atau --sync): durasi asli tiap kalimat diukur, "t0"/"dur"
-di JSON digeser supaya pas, video dirender ulang (build.py), lalu suara ditempel tanpa dipercepat.
+di JSON digeser supaya pas, video dirender ulang (build.py), lalu suara ditempel.
+
+Tempo (opsional, di JSON konten):
+  "voice_speed": 1.15      suara dipercepat tanpa mengubah nada (rubberband/atempo). Fish: dikirim ke API.
+  "jeda": 0.1              jeda antar kalimat (dtk) saat sinkron; per kalimat bisa "jeda" sendiri.
+  "jeda_dalam": 0.16       jeda hening DI DALAM kalimat dipadatkan jadi maksimal segini (dtk).
 
 Alur:
 1. Ambil daftar kalimat dari konten: key "voiceover" (narasi), atau "lines" (dialog skit,
@@ -56,17 +62,32 @@ AVOID = re.compile(r"prabowo|jokowi|gibran|anies|ganjar|megawati|bahlil|purbaya|
 
 
 # ---------------------------------------------------------------- key & http
+def _key_from_file(f, name):
+    """Baca NAMA=nilai dari file .env (boleh 'export', tanda kutip, BOM Notepad). Nilai tidak pernah dicetak."""
+    if not f.is_file():
+        return ""
+    for line in f.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+        m = re.match(r"\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$", line)
+        if m and m.group(1) == name:
+            v = m.group(2).strip()
+            if v[:1] in "\"'" and v[-1:] == v[:1]:
+                v = v[1:-1]
+            else:
+                v = v.split(" #", 1)[0].strip()
+            return v.strip()
+    return ""
+
+
 def read_key(name, fname):
     k = os.environ.get(name, "").strip()
     if k:
         return k
-    f = Path.home() / ".config" / "kontener" / fname
-    if f.exists():
-        for line in f.read_text(encoding="utf-8").splitlines():
-            if line.strip().startswith(name + "="):
-                return line.split("=", 1)[1].strip().strip('"').strip("'")
-    sys.exit(f"API key tidak ditemukan. Set environment variable {name} "
-             f"(lalu buka terminal baru) atau buat ~/.config/kontener/{fname}")
+    for f in (ROOT / ".env", Path.home() / ".config" / "kontener" / fname):
+        k = _key_from_file(f, name)
+        if k:
+            return k
+    sys.exit(f"API key {name} tidak ditemukan. Isi di file .env di folder repo ({ROOT / '.env'}), "
+             f"mis. {name}=..., atau set environment variable {name} (lalu buka terminal baru).")
 
 
 def api_key():
@@ -231,11 +252,14 @@ def duration(p):
     return float(r.stdout.strip() or 0)
 
 
-def mix(video, clips, out, loud=-14, duck=True):
-    """duck=True: musik latar mengecil saat ada suara. duck=False (tanpa backsound): SFX tetap utuh."""
+def mix(video, clips, out, loud=-14, duck=True, stems=None, music_vol=0.13):
+    """duck=True: musik latar mengecil saat ada suara. duck=False (tanpa backsound): SFX tetap utuh.
+    stems=(bed.wav, sfx.wav): kalau ada, hanya musik yang di-duck; efek suara (pop, whoosh) tetap utuh."""
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video)]
     for c in clips:
         cmd += ["-i", str(c["file"])]
+    if stems:
+        cmd += ["-i", str(stems[0]), "-i", str(stems[1])]
     parts = []
     for i, c in enumerate(clips, start=1):
         d = duration(c["file"])
@@ -249,8 +273,17 @@ def mix(video, clips, out, loud=-14, duck=True):
                      f"adelay={ms}|{ms},volume=1.15[v{i}]")
     n = len(clips)
     vins = "".join(f"[v{i}]" for i in range(1, n + 1))
-    parts.append(f"{vins}amix=inputs={n}:normalize=0:dropout_transition=0[vo]")
-    if duck:
+    # apad: track suara diperpanjang hening sampai akhir video, supaya ducking (sidechain) tidak memotong musik
+    # penutup ketika kalimat terakhir sudah selesai.
+    parts.append(f"{vins}amix=inputs={n}:normalize=0:dropout_transition=0,apad[vo]")
+    if stems:
+        b, s = n + 1, n + 2
+        parts.append("[vo]asplit=2[vo1][vo2]")
+        parts.append(f"[{b}:a]aresample=44100,aformat=channel_layouts=stereo,volume={music_vol:.3f}[bed0]")
+        parts.append("[bed0][vo1]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=350[bedd]")
+        parts.append(f"[{s}:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.0[sfx]")
+        parts.append("[bedd][sfx]amix=inputs=2:normalize=0:duration=first[bed]")
+    elif duck:
         parts.append("[vo]asplit=2[vo1][vo2]")
         parts.append("[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.85[bed0]")
         parts.append("[bed0][vo1]sidechaincompress=threshold=0.02:ratio=12:attack=15:release=380[bed]")
@@ -272,15 +305,63 @@ def trim(src, dst):
     return dst
 
 
+_FILTERS = None
+
+
+def has_filter(name):
+    global _FILTERS
+    if _FILTERS is None:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True)
+        _FILTERS = {ln.split()[1] for ln in r.stdout.splitlines() if len(ln.split()) > 2}
+    return name in _FILTERS
+
+
+def speed_filter(speed):
+    """Percepat tanpa mengubah nada. rubberband (lebih natural) kalau ffmpeg punya, kalau tidak atempo."""
+    if abs(speed - 1) < 1e-3:
+        return []
+    if has_filter("rubberband"):
+        return [f"rubberband=tempo={speed:.3f}:transients=mixed:detector=compound:pitchq=quality"]
+    return [f"atempo={speed:.3f}"]
+
+
+def tighten(src, dst, speed=1.0, max_pause=None):
+    """Padatkan jeda hening di dalam kalimat (> max_pause dtk) lalu percepat suara. Hasil: WAV."""
+    af = []
+    if max_pause:
+        r = subprocess.run(["ffmpeg", "-nostats", "-i", str(src), "-af", f"silencedetect=n=-40dB:d={max_pause:.3f}",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        st = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r.stderr)]
+        en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+        half = max_pause / 2
+        cut = [(a + half, b - half) for a, b in zip(st, en) if b - a > max_pause + 0.02]
+        if cut:
+            cond = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in cut)
+            af += [f"aselect='not({cond})'", "asetpts=N/SR/TB"]
+    af += speed_filter(speed)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src)]
+    if af:
+        cmd += ["-af", ",".join(af)]
+    subprocess.run(cmd + ["-ar", "44100", str(dst)], check=True)
+    return dst
+
+
 AUTO_SYNC = ("style-06", "style-07")  # style yang timing ceritanya mengikuti t0/dur narasi
 
 
 def retime(cfg, durs, min_gap=0.25, tail=1.8):
-    """Geser t0 tiap kalimat narasi sesuai durasi asli; jeda antar kalimat dari naskah dipertahankan."""
+    """Geser t0 tiap kalimat narasi sesuai durasi asli. Jeda antar kalimat: "jeda" per kalimat / di konten
+    (tempo rapat ala video viral), kalau tidak ada: jeda dari naskah dipertahankan (minimal min_gap)."""
     vo = cfg["voiceover"]
     cps = float(cfg.get("caption_cps", 15.5))
+    tail = float(cfg.get("jeda_akhir", tail))
     est = [float(v.get("dur", len(re.sub(r"\[[^\]]*\]\s*", "", v.get("tts", v["text"]))) / cps)) for v in vo]
-    gaps = [max(min_gap, float(vo[i + 1]["t0"]) - float(vo[i]["t0"]) - est[i]) for i in range(len(vo) - 1)]
+    gaps = []
+    for i in range(len(vo) - 1):
+        if "jeda" in vo[i] or "jeda" in cfg:
+            gaps.append(max(0.0, float(vo[i].get("jeda", cfg.get("jeda")))))
+        else:
+            gaps.append(max(min_gap, float(vo[i + 1]["t0"]) - float(vo[i]["t0"]) - est[i]))
     t = float(vo[0]["t0"])
     for i, v in enumerate(vo):
         v["t0"] = round(t, 2)
@@ -347,6 +428,9 @@ def run(a):
         voices = pick_voices(key, roles, fixed, cache_file)
     speed = cfg.get("voice_speed", {})
 
+    def spd(who):
+        return float(speed.get(who, 1.0)) if isinstance(speed, dict) else float(speed)
+
     manifest_f = vdir / "manifest.json"
     manifest = json.loads(manifest_f.read_text(encoding="utf-8")) if manifest_f.exists() else {}
     clips = []
@@ -360,7 +444,7 @@ def run(a):
             clips.append(dict(it, file=given[n - 1]))
             continue
         ref = voices[it["who"]]
-        sp = float(speed.get(it["who"], 1.0)) if isinstance(speed, dict) else float(speed)
+        sp = spd(it["who"])
         model = cfg.get("tts_model", "eleven_v4") if str(ref).startswith("elevenlabs:") else a.model
         sig = hashlib.sha1(json.dumps([it["text"], ref, model, sp]).encode()).hexdigest()[:12]
         f = vdir / f"{n:02d}_{it['who']}.mp3"
@@ -381,6 +465,12 @@ def run(a):
               "Install ffmpeg (winget install Gyan.FFmpeg) lalu jalankan ulang perintah yang sama.")
         return
     sync = (a.sync or (cfg.get("style") in AUTO_SYNC and not a.video)) and not a.no_sync and cfg.get("voiceover")
+    # Fish sudah dipercepat lewat API; ElevenLabs & rekaman sendiri dipercepat di sini (nada tetap).
+    jd = cfg.get("jeda_dalam")
+    for n, c in enumerate(clips, start=1):
+        post = 1.0 if (not given and not str(voices.get(c["who"], "")).startswith("elevenlabs:")) else spd(c["who"])
+        if abs(post - 1) > 1e-3 or jd:
+            c["file"] = tighten(c["file"], vdir / f"{n:02d}_{c['who']}-tempo.wav", post, float(jd) if jd else None)
     if sync:
         print("Menyamakan timing video dengan durasi suara ...")
         for c in clips:
@@ -396,7 +486,10 @@ def run(a):
         sys.exit(f"Video {video} tidak ada. Render dulu: python build.py {a.konten}")
     out = video.with_name(video.stem + "-voice.mp4")
     print("Menempel suara ke video ...")
-    mix(video, clips, out, duck=bool(cfg.get("backsound", cfg.get("style") != "style-07")))
+    stems = [video.parent / f".{video.stem}-scenes" / f for f in ("bed.wav", "sfx.wav")]
+    stems = stems if all(f.exists() and abs(duration(f) - duration(video)) < 2.5 for f in stems) else None
+    mix(video, clips, out, duck=bool(cfg.get("backsound", cfg.get("style") != "style-07")), stems=stems,
+        music_vol=float(cfg.get("musik_volume", 0.13)))
     print(f"Selesai: {out}")
 
 

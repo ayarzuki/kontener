@@ -28,13 +28,16 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 
 - Butuh `ffmpeg` di PATH (sudah terpasang via winget).
 - Set `PYTHONUTF8=1` kalau output di-redirect ke file (konsol Windows cp1252 bikin UnicodeEncodeError).
-- API key Fish Audio ada di env `FISH_AUDIO_API_KEY` (atau `~/.config/kontener/fish.env`); ElevenLabs di env
-  `ELEVENLABS_API_KEY` (atau `~/.config/kontener/elevenlabs.env`).
-  **Jangan pernah** mencetak, menyalin, atau meng-commit key.
+- API key: `voice.py` mencari env `ELEVENLABS_API_KEY` / `FISH_AUDIO_API_KEY`, lalu file **`.env` di folder repo**
+  (Zuki sudah menyimpan `ELEVENLABS_API_KEY` di sana), lalu `~/.config/kontener/*.env`. `.env` & `.env.*` ada di
+  `.gitignore`. **Jangan pernah** mencetak, menyalin, membaca isinya ke chat, meng-upload, atau meng-commit key.
 - Style-06 & style-07: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
   video, lalu menempel suara (satu perintah, tanpa atur timing manual). `--no-sync` untuk mematikan.
-- Sandbox Claude tidak bisa mengunduh dari server ElevenLabs. Jalur paling simpel: Claude siapkan video + JSON
-  (push + sinkron ke laptop), Zuki jalankan satu perintah `python voice.py konten\<nama>.json` di PowerShell.
+- Sandbox Claude & VM laptop (device_bash) belum bisa menjangkau api.elevenlabs.io. Jalur paling simpel: Claude siapkan
+  video + JSON (push + sinkron ke laptop), Zuki jalankan satu perintah `python voice.py konten\<nama>.json` di
+  PowerShell (key otomatis dari `.env`, tanpa unduh manual). Kalimat yang tidak berubah tidak dibuat ulang (cache).
+- Tempo (style-06/07): `"voice_speed": 1.2` (dipercepat tanpa ubah nada; rubberband kalau ada di ffmpeg),
+  `"jeda": 0.1` antar kalimat, `"jeda_dalam": 0.14`. Video viral ±5,3+ suku kata/dtk dan tidak pernah hening.
 
 ## Struktur
 
@@ -56,7 +59,8 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
   (`build(ctx)` → elemen, potongan, durasi). Render cepat (±30 dtk).
 - `styles/style-07-label-melayang/` — cerita "Apa yang terjadi kalau kamu bisa lihat … semua orang?": tokoh kepala
   bulat dengan label emas melayang di atas kepala, kamera bergerak, 60 fps, subtitle 1–2 kata, CTA pancing komentar
-  (`"cta": {"mode": "kepo"|"terbuka"}`), default tanpa backsound (SFX pop-up saja; `"backsound": true` untuk musik).
+  (`"cta": {"mode": "kepo"|"terbuka"}`), `"backsound": true` = bed lo-fi pop dari kode yang ikut mood + efek musikal
+  (pop bernada, riser/impact, whoosh); `false` = SFX saja. Musik di-duck saat narasi, efek pop tetap utuh.
   Resep dari video viral "gaji kantor"; `build.py` mencetak "Cek resep viral"
   (semua harus [OK]). Cerita di `cerita/<nama>.py`. Render ±25 ms/frame. Panduan: README di folder itu.
 - `output/` — hasil render, tidak masuk git.

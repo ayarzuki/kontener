@@ -13,6 +13,7 @@ Narasi + subtitle dari `voiceover` di JSON (t0/dur disesuaikan otomatis oleh voi
 """
 import importlib.util
 import math
+import re
 import sys
 import zlib
 from collections import OrderedDict
@@ -629,9 +630,20 @@ class Renderer:
         lens = [s_["t1"] - s_["t0"] for s_ in self.shots]
         body = lens[:-1] if len(lens) > 1 else lens
         avg = sum(body) / len(body)
-        r(avg <= 3.2, f"rata-rata panjang shot {avg:.2f} dtk (target <= 3.2)")
+        r(avg <= 2.6, f"rata-rata panjang shot {avg:.2f} dtk (target <= 2.6)")
         longest = max(body)
-        r(longest <= 5.0, f"shot terpanjang {longest:.2f} dtk (target <= 5, selain penutup)")
+        r(longest <= 4.5, f"shot terpanjang {longest:.2f} dtk (target <= 4.5, selain penutup)")
+        if self.vo and all("dur" in v for v in self.vo):
+            # tempo narasi: video viral ~5.3+ suku kata/dtk, nyaris tanpa jeda antar kalimat
+            syl = sum(len(re.findall(r"[aiueo]+", re.sub(r"\[[^\]]*\]", "", v.get("tts", v["text"])).lower()))
+                      for v in self.vo)
+            talk = sum(float(v["dur"]) for v in self.vo)
+            r(syl / talk >= 5.2, f"tempo narasi {syl / talk:.1f} suku kata/dtk (target >= 5.2, atur voice_speed)")
+            gaps = [float(b["t0"]) - float(a["t0"]) - float(a["dur"]) for a, b in zip(self.vo, self.vo[1:])]
+            if gaps:
+                r(sum(gaps) / len(gaps) <= 0.2,
+                  f"jeda antar kalimat rata-rata {sum(gaps) / len(gaps):.2f} dtk (target <= 0.2, atur \"jeda\")")
+        r(bool(self.cfg.get("backsound")), "musik latar + efek mengisi jeda (video viral tidak pernah hening)")
         moving = sum(1 for s_ in self.shots if len(s_.get("cam", [])) > 1)
         r(moving >= 0.8 * len(self.shots), f"kamera bergerak di {moving}/{len(self.shots)} shot")
         multi = sum(1 for a, b, tx in self.caps if len(tx.split()) > 2)
