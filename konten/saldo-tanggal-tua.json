@@ -2,6 +2,7 @@
  "style": "style-07",
  "story": "saldo-tanggal-tua",
  "caption_cps": 13.3,
+ "backsound": false,
  "cta": {
   "mode": "terbuka",
   "kata": "KOPI / BEKAL"

@@ -20,6 +20,7 @@ pip install -r requirements.txt                      # sekali (numpy, pillow, sc
 python build.py konten\<nama>.json --preview         # 1 PNG per scene -> output\<nama>-preview\  (cek dulu!)
 python build.py konten\<nama>.json                   # render penuh -> output\<nama>.mp4
 python voice.py konten\<nama>.json                   # voice-over (Fish/ElevenLabs) -> output\<nama>-voice.mp4
+python voice.py konten\a.json konten\b.json          # beberapa video sekaligus, berurutan
 python voice.py konten\<nama>.json --audio-dir <folder>  # pakai rekaman/unduhan sendiri (01.mp3, 02.mp3, ...)
 python voice.py konten\<nama>.json --video output\X.mp4   # beri suara ke video tertentu
 python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + ID
@@ -55,7 +56,8 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
   (`build(ctx)` → elemen, potongan, durasi). Render cepat (±30 dtk).
 - `styles/style-07-label-melayang/` — cerita "Apa yang terjadi kalau kamu bisa lihat … semua orang?": tokoh kepala
   bulat dengan label emas melayang di atas kepala, kamera bergerak, 60 fps, subtitle 1–2 kata, CTA pancing komentar
-  (`"cta": {"mode": "kepo"|"terbuka"}`). Resep dari video viral "gaji kantor"; `build.py` mencetak "Cek resep viral"
+  (`"cta": {"mode": "kepo"|"terbuka"}`), default tanpa backsound (SFX pop-up saja; `"backsound": true` untuk musik).
+  Resep dari video viral "gaji kantor"; `build.py` mencetak "Cek resep viral"
   (semua harus [OK]). Cerita di `cerita/<nama>.py`. Render ±25 ms/frame. Panduan: README di folder itu.
 - `output/` — hasil render, tidak masuk git.
 

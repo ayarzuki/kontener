@@ -19,7 +19,7 @@ python voice.py konten\progres-angkatan.json             # suara Citra (ElevenLa
 |---|---|---|
 | 1 | Hook "Apa yang terjadi kalau **kamu** …?" mulai di detik 0 | Kalimat narasi pertama `t0 = 0`; frame pertama sudah menampilkan tokoh kaget + label |
 | 2 | Satu gimik visual yang dipakai terus | Label melayang (`tag`) di atas kepala: muncul dengan pop, berganti teks (bump + ding), angka berhitung (`counter`), tetap di dalam layar & tidak saling tumpuk |
-| 3 | Alur emosi naik-turun | Musik berganti suasana mengikuti `MOOD`: ceria → tegang → bangkit → menang |
+| 3 | Alur emosi naik-turun | Ekspresi, warna label (emas/merah/hijau/teal), dan SFX mengikuti alur; `MOOD` dipakai musik kalau `"backsound": true` |
 | 4 | Produk = senjata tokoh, namanya disembunyikan | Fitur ditampilkan di layar HP/laptop (`ui` kind `hp` / `laptop`); `"cta": {"mode": "kepo"}` menyembunyikan nama sampai CTA |
 | 5 | CTA pancing komentar | Kartu "Mau tau nama aplikasinya? Komen SKRIPSI" + pertanyaan "Label di atas kepalamu sekarang apa?" |
 | 6 | Potongan cepat, kamera bergerak, subtitle 1–2 kata | Shot rata-rata ≤ 3,2 dtk, setiap shot punya gerak kamera, 60 fps, subtitle besar bergaris di tengah bawah, angka/kata kapital berwarna emas |
@@ -27,6 +27,12 @@ python voice.py konten\progres-angkatan.json             # suara Citra (ElevenLa
 
 `build.py` mencetak **Cek resep viral** setiap kali dijalankan (hook, label di frame pertama, panjang shot, gerak
 kamera, subtitle, ajakan komentar, durasi). Semua harus `[OK]` sebelum diunggah.
+
+## Audio
+
+Default **tanpa backsound**: hanya efek suara pop-up (label muncul, ding, notifikasi, stempel, hentakan, ketik).
+Tidak ada whoosh di setiap potongan adegan. `voice.py` lalu menempel narasi tanpa ducking supaya efek tetap terdengar.
+Kalau suatu saat mau musik latar lagi, tambahkan `"backsound": true` di JSON.
 
 ## Mode CTA
 

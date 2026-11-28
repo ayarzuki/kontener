@@ -126,11 +126,13 @@ def main():
     silent = work / "video.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", str(silent)], check=True)
+    af = music.audio_filter(cfg) if hasattr(music, "audio_filter") else None
+    af = af or f"loudnorm=I={getattr(music, 'LOUDNESS', -14)}:TP=-1.5:LRA=11"
     final = Path(a.out) if a.out else outdir / f"{slug}.mp4"
     tmp = final.with_name(final.stem + ".tmp.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", f"loudnorm=I={getattr(music, 'LOUDNESS', -14)}:TP=-1.5:LRA=11", "-ar", "44100",
+                    "-af", af, "-ar", "44100",
                     "-c:a", "aac", "-b:a", "192k",
                     "-shortest", "-movflags", "+faststart", str(tmp)], check=True)
     os.replace(tmp, final)

@@ -1,7 +1,8 @@
 """Tambah voice-over (Fish Audio atau ElevenLabs) ke video hasil kontener — satu perintah.
 
 Contoh:
-  python voice.py konten/dosbing-satu-kata.json          # TTS -> (style-06: timing video disesuaikan) -> mix
+  python voice.py konten/dosbing-satu-kata.json          # TTS -> (style-06/07: timing video disesuaikan) -> mix
+  python voice.py konten/a.json konten/b.json             # beberapa video sekaligus, berurutan
   python voice.py konten/x.json --audio-dir rekaman/     # pakai rekaman sendiri / file unduhan (01.mp3, 02.mp3, ...)
   python voice.py konten/gta-vi.json --video output/GTA_VI_Dosenku.mp4
   python voice.py konten/sidang-skripsi.json --video output/Dosenku_Sidang_Skripsi_PS2.mp4
@@ -230,7 +231,8 @@ def duration(p):
     return float(r.stdout.strip() or 0)
 
 
-def mix(video, clips, out, loud=-14):
+def mix(video, clips, out, loud=-14, duck=True):
+    """duck=True: musik latar mengecil saat ada suara. duck=False (tanpa backsound): SFX tetap utuh."""
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video)]
     for c in clips:
         cmd += ["-i", str(c["file"])]
@@ -248,9 +250,13 @@ def mix(video, clips, out, loud=-14):
     n = len(clips)
     vins = "".join(f"[v{i}]" for i in range(1, n + 1))
     parts.append(f"{vins}amix=inputs={n}:normalize=0:dropout_transition=0[vo]")
-    parts.append("[vo]asplit=2[vo1][vo2]")
-    parts.append("[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.85[bed0]")
-    parts.append("[bed0][vo1]sidechaincompress=threshold=0.02:ratio=12:attack=15:release=380[bed]")
+    if duck:
+        parts.append("[vo]asplit=2[vo1][vo2]")
+        parts.append("[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.85[bed0]")
+        parts.append("[bed0][vo1]sidechaincompress=threshold=0.02:ratio=12:attack=15:release=380[bed]")
+    else:
+        parts.append("[vo]anull[vo2]")
+        parts.append("[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.6[bed]")
     parts.append(f"[bed][vo2]amix=inputs=2:normalize=0:duration=first,loudnorm=I={loud}:TP=-1.5:LRA=11[aout]")
     cmd += ["-filter_complex", ";".join(parts), "-map", "0:v", "-map", "[aout]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", str(out)]
@@ -290,7 +296,7 @@ def retime(cfg, durs, min_gap=0.25, tail=1.8):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description="Voice-over Fish Audio / ElevenLabs untuk video kontener")
-    ap.add_argument("konten")
+    ap.add_argument("konten", nargs="+", help="satu atau beberapa file konten JSON (diproses berurutan)")
     ap.add_argument("--video", help="video yang mau diberi suara (default output/<nama>.mp4)")
     ap.add_argument("--model", default="s2.1-pro", help="s2.1-pro (default), s2.1-pro-free, s2-pro, s1")
     ap.add_argument("--list-voices", action="store_true")
@@ -301,7 +307,17 @@ def main():
     ap.add_argument("--no-sync", action="store_true", help="jangan render ulang video")
     ap.add_argument("--fake-tts", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
+    files = list(a.konten)
+    if len(files) > 1 and (a.video or a.audio_dir):
+        sys.exit("--video / --audio-dir hanya untuk satu file konten.")
+    for i, k in enumerate(files, start=1):
+        if len(files) > 1:
+            print(f"\n=== [{i}/{len(files)}] {k} ===")
+        a.konten = k
+        run(a)
 
+
+def run(a):
     kpath = Path(a.konten)
     cfg = json.loads(kpath.read_text(encoding="utf-8"))
     slug = kpath.stem
@@ -380,7 +396,7 @@ def main():
         sys.exit(f"Video {video} tidak ada. Render dulu: python build.py {a.konten}")
     out = video.with_name(video.stem + "-voice.mp4")
     print("Menempel suara ke video ...")
-    mix(video, clips, out)
+    mix(video, clips, out, duck=bool(cfg.get("backsound", cfg.get("style") != "style-07")))
     print(f"Selesai: {out}")
 
 

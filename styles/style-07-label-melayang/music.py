@@ -1,5 +1,8 @@
-"""Musik latar style-07 (pizzicato + bel + beat ringan, 112 BPM) yang berganti suasana mengikuti cerita
-(cfg["_mood"]: ceria / tegang / bangkit / menang), plus SFX dari timeline (cfg["_sfx"])."""
+"""Audio style-07: efek suara pop-up dari timeline (cfg["_sfx"]).
+
+Default TANPA backsound (permintaan Zuki: musiknya mengganggu). Musik latar pizzicato + bel 112 BPM yang berganti
+suasana (cfg["_mood"]) hanya dipakai kalau JSON berisi "backsound": true.
+"""
 import wave
 
 import numpy as np
@@ -65,6 +68,15 @@ def pad(ms, d):
     return s * env / (2 * len(ms))
 
 
+def backsound_on(cfg):
+    return bool(cfg.get("backsound", False))
+
+
+def audio_filter(cfg):
+    """Filter audio akhir di build.py: loudnorm untuk musik; SFX saja cukup volume tetap (tidak dipompa)."""
+    return None if backsound_on(cfg) else "volume=1.0"
+
+
 def make_music(path, total, cuts, cfg=None, seed=21):
     cfg = cfg or {}
     rng = np.random.default_rng(seed)
@@ -82,6 +94,7 @@ def make_music(path, total, cuts, cfg=None, seed=21):
     def noise(d, lo, hi):
         return filt(rng.uniform(-1, 1, int(d * SR)), [lo, hi], "band")
 
+    backsound = backsound_on(cfg)
     moods = sorted(cfg.get("_mood", [(0, "ceria")]))
 
     def mood_at(t):
@@ -97,7 +110,7 @@ def make_music(path, total, cuts, cfg=None, seed=21):
     tb, b = 0.0, 0
     kick_t = tl(0.3)
     kick = np.sin(2 * np.pi * np.cumsum(45 + 110 * np.exp(-kick_t / 0.025)) / SR) * np.exp(-kick_t / 0.14)
-    while tb < end_t:
+    while backsound and tb < end_t:
         md = mood_at(tb)
         root, ch = PROG[md][b % 4]
         hook = tb < (cuts[0] if cuts else 0)
@@ -134,14 +147,17 @@ def make_music(path, total, cuts, cfg=None, seed=21):
                         add(bell(m), tt, 0.07 if md != "menang" else 0.06, pan=0.25)
         tb += bar
         b += 1
-    for m in (60, 64, 67, 72):
-        add(bell(m, 2.5), end_t - 0.2, 0.08)
+    if backsound:
+        for m in (60, 64, 67, 72):
+            add(bell(m, 2.5), end_t - 0.2, 0.08)
 
     # ---------------------------------------------------------- SFX
     last = {}
     for kind, t in cfg.get("_sfx", []):
         gap = {"tick": 0.06, "pop": 0.08, "notif": 0.15}.get(kind, 0.05)
         if t - last.get(kind, -9) < gap:
+            continue
+        if kind == "whoosh" and not backsound:  # tanpa musik: potongan adegan tidak diberi whoosh
             continue
         last[kind] = t
         if kind == "pop":
@@ -182,7 +198,7 @@ def make_music(path, total, cuts, cfg=None, seed=21):
             add(np.sin(2 * np.pi * np.cumsum(300 + 900 * x / 0.35) / SR) * np.exp(-x / 0.15), t, 0.14)
 
     mix = np.stack([L, R], 1)
-    mix /= max(1e-6, np.abs(mix).max()) / 0.9
+    mix /= max(1e-6, np.abs(mix).max()) / (0.9 if backsound else 0.7)
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
