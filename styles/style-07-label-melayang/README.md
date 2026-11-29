@@ -10,7 +10,7 @@ Contoh: `konten/progres-angkatan.json` + `cerita/progres-angkatan.py` (cerita fi
 ```powershell
 python build.py konten\progres-angkatan.json --preview   # 1 PNG per shot + laporan "Cek resep viral"
 python build.py konten\progres-angkatan.json             # video tanpa narasi (musik + SFX)
-python voice.py konten\progres-angkatan.json             # suara ElevenLabs (key dari .env) + tempo + timing otomatis + render ulang
+python voice.py konten\progres-angkatan.json             # suara Citra (ElevenLabs) + timing otomatis + render ulang
 ```
 
 ## Resep viral yang dipasang di style ini
@@ -22,29 +22,17 @@ python voice.py konten\progres-angkatan.json             # suara ElevenLabs (key
 | 3 | Alur emosi naik-turun | Ekspresi, warna label (emas/merah/hijau/teal), dan SFX mengikuti alur; `MOOD` dipakai musik kalau `"backsound": true` |
 | 4 | Produk = senjata tokoh, namanya disembunyikan | Fitur ditampilkan di layar HP/laptop (`ui` kind `hp` / `laptop`); `"cta": {"mode": "kepo"}` menyembunyikan nama sampai CTA |
 | 5 | CTA pancing komentar | Kartu "Mau tau nama aplikasinya? Komen SKRIPSI" + pertanyaan "Label di atas kepalamu sekarang apa?" |
-| 6 | Potongan cepat, kamera bergerak, subtitle 1–2 kata | Shot rata-rata ≤ 2,6 dtk (terpanjang ≤ 4,5), setiap shot punya gerak kamera, 60 fps, subtitle besar bergaris di tengah bawah, angka/kata kapital berwarna emas |
-| 8 | Narasi cepat & tidak pernah hening | `"voice_speed": 1.2` (≥ 5,2 suku kata/dtk, nada tetap), `"jeda": 0.1` antar kalimat, `"jeda_dalam": 0.14` memadatkan jeda di dalam kalimat, musik + efek mengisi sisa celah |
+| 6 | Potongan cepat, kamera bergerak, subtitle 1–2 kata | Shot rata-rata ≤ 3,2 dtk, setiap shot punya gerak kamera, 60 fps, subtitle besar bergaris di tengah bawah, angka/kata kapital berwarna emas |
 | 7 | Tokoh arketipe | Satpam, teman santai yang ternyata sudah Bab 4, yang suka ngeluh tapi sudah sempro, dosen tegas |
 
-`build.py` mencetak **Cek resep viral** setiap kali dijalankan (hook, label di frame pertama, panjang shot, tempo
-narasi, jeda, musik, gerak kamera, subtitle, ajakan komentar, durasi). Semua harus `[OK]` sebelum diunggah. Tempo &
-jeda baru bisa dicek setelah `voice.py` mengisi durasi asli tiap kalimat.
+`build.py` mencetak **Cek resep viral** setiap kali dijalankan (hook, label di frame pertama, panjang shot, gerak
+kamera, subtitle, ajakan komentar, durasi). Semua harus `[OK]` sebelum diunggah.
 
 ## Audio
 
-`"backsound": true` (dipakai progres-angkatan & saldo-tanggal-tua): bed **lo-fi pop** 100 BPM dari kode — Rhodes
-hangat, bass, boom-bap lembut, **tanpa melodi utama** (musik pizzicato + bel yang lama sudah dibuang). Musik ikut alur:
-
-- hook: akor tipis ala telepon + riser → potongan pertama = **drop** (drum masuk + impact);
-- `MOOD` "tegang": drum hilang, tinggal pad gelap + detak jantung + detak jam (downlifter + boom saat masuk);
-- "bangkit" / "menang": riser + impact, drum & clap kembali; "menang" ditambah kilau marimba;
-- fill kecil tiap 4 bar, penutup akor menggantung.
-
-Efek suara selalu ada: **pop bernada** saat label muncul (C mayor pentatonik; pop beruntun naik seperti tangga
-nada), ding, "wah-wah" turun untuk kabar buruk, notifikasi, stempel, hentakan, ketik, whoosh di setiap potongan.
-`build.py` juga menyimpan stem `bed.wav` & `sfx.wav` di `output/.<nama>-scenes/`; `voice.py` hanya mengecilkan
-(ducking) musik saat narasi, efek pop tetap utuh. Volume musik: `"musik_volume"` (default 0.13).
-`"backsound": false` = efek suara saja, tanpa musik & tanpa whoosh potongan.
+Default **tanpa backsound**: hanya efek suara pop-up (label muncul, ding, notifikasi, stempel, hentakan, ketik).
+Tidak ada whoosh di setiap potongan adegan. `voice.py` lalu menempel narasi tanpa ducking supaya efek tetap terdengar.
+Kalau suatu saat mau musik latar lagi, tambahkan `"backsound": true` di JSON.
 
 ## Mode CTA
 
@@ -85,3 +73,9 @@ posisi tokoh atau kamera, bukan mengecilkan huruf.
 - Fitur Dosenku yang boleh ditampilkan: brainstorm judul, kerangka Bab 1–5, rujukan jurnal ber-DOI (bisa dicek
   sendiri), latihan sidang. Posisikan sebagai bimbingan (tokoh tetap menulis sendiri), bukan joki.
 - Rujukan di layar sengaja memakai DOI placeholder (`10.xxxx/…`) dan judul generik, bukan rujukan karangan.
+
+## Hook
+
+Hook ada di `voiceover[0]` (t0 0) dengan label sudah terlihat di frame pertama. `cek_viral` ikut mengecek hook.
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.

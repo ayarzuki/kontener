@@ -95,3 +95,9 @@ Angle yang terbukti kuat di video pertama, urutkan dari yang paling memancing:
 
 Tutup dengan polling A/B yang membelah penonton (mis. "langsung beli" vs "nunggu"), karena
 komentar mendorong distribusi. Selalu cantumkan sumber dan tanggal di tiap fakta.
+
+## Hook
+
+Hook ada di `hook` {tag, title, headline, line, pill} + `voiceover[0]`. Jangan buka dengan "ini N fakta": jadikan fakta paling mengejutkan sebagai `title`/`headline`, dan `pill` berupa pertanyaan ke penonton ("kamu…?").
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.

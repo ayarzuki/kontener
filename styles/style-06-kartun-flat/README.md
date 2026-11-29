@@ -50,3 +50,9 @@ Elemen: `sprite` (tokoh, gerobak, bank, kantor, uang, amplop, tas belanja, HP, l
 `crate`, `crowd` (kerumunan berlipat, sprite bebas), `bars` (`cats` = label bawah), `gauge`, `bubble`, `dim`, `title`, `xcheck`, `hooktitle`.
 Animasi masuk: `in` = `pop` / `drop` / `stamp` / `fade` / `none`; gerak: `move=[(t, x, y), ...]`.
 SFX (pop, ketik, ding, kaching, stempel, whoosh) dibuat otomatis dari timeline.
+
+## Hook
+
+Hook ada di `voiceover[0]` + elemen `hooktitle` di cerita (layar gelap 0–4 dtk = thumbnail). Pakai pertanyaan + angka + "kamu", mis. "Gajimu Rp5 juta. Lima tahun lagi, tabunganmu Rp0 atau Rp115 juta?"
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.

@@ -78,3 +78,9 @@ di Linux tanpa GPU memakai EGL (Mesa llvmpipe). Render 32 detik ±2 menit dengan
 
 Semua model, tekstur, dan musik dibuat dari nol oleh kode. Jangan memasukkan karakter, logo,
 atau aset milik pihak lain; gaya "PS2" ditiru lewat teknik (low-poly, upscale), bukan aset game.
+
+## Hook
+
+Hook ada di `pov` (teks POV 0–3,4 dtk) + dialog `lines` pertama. Dialog pertama harus berupa ancaman/taruhan, mis. "Daftar pustakamu ada lima puluh. Biasanya separuhnya fiktif."
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.

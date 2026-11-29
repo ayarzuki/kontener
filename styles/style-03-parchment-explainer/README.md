@@ -90,3 +90,9 @@ biasanya shot close-up.
 `music.py`: folk orisinal 84 BPM (gitar petik sintetis, bass, pad, glockenspiel) dengan progresi D–A–Bm–G.
 Ada efek balik halaman di setiap pergantian scene dan akor D yang berdering di end card. Targetnya −17 LUFS
 supaya narasi dari `voice.py` (Fish Audio) tetap jelas. Musik otomatis mengecil (ducking) saat ada suara.
+
+## Hook
+
+Hook ada di scene `hook` + `voiceover[0]` (t0 ≤ 0,3). Mulai dari masalah penonton ("Daftar pustakamu…"), sejarah belakangan.
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.

@@ -1,7 +1,7 @@
 """Tambah voice-over (Fish Audio atau ElevenLabs) ke video hasil kontener — satu perintah.
 
 Contoh:
-  python voice.py konten/dosbing-satu-kata.json          # TTS -> (style-06/07: timing video disesuaikan) -> mix
+  python voice.py konten/dosbing-satu-kata.json          # TTS -> (style-06/07/08: timing video disesuaikan) -> mix
   python voice.py konten/a.json konten/b.json             # beberapa video sekaligus, berurutan
   python voice.py konten/x.json --audio-dir rekaman/     # pakai rekaman sendiri / file unduhan (01.mp3, 02.mp3, ...)
   python voice.py konten/gta-vi.json --video output/GTA_VI_Dosenku.mp4
@@ -13,7 +13,7 @@ API key dicari berurutan: environment variable FISH_AUDIO_API_KEY / ELEVENLABS_A
 repo ini (isi: ELEVENLABS_API_KEY=...; sudah di-.gitignore, JANGAN di-commit), lalu
 ~/.config/kontener/fish.env / elevenlabs.env. Key tidak pernah dicetak.
 
-Sinkron otomatis (default untuk style-06 & style-07, atau --sync): durasi asli tiap kalimat diukur, "t0"/"dur"
+Sinkron otomatis (default untuk style-06, style-07 & style-08, atau --sync): durasi asli tiap kalimat diukur, "t0"/"dur"
 di JSON digeser supaya pas, video dirender ulang (build.py), lalu suara ditempel.
 
 Tempo (opsional, di JSON konten):
@@ -346,7 +346,16 @@ def tighten(src, dst, speed=1.0, max_pause=None):
     return dst
 
 
-AUTO_SYNC = ("style-06", "style-07")  # style yang timing ceritanya mengikuti t0/dur narasi
+AUTO_SYNC = ("style-06", "style-07", "style-08")  # style yang timing ceritanya mengikuti t0/dur narasi
+# Nilai bawaan per style kalau tidak ditulis di JSON (JSON selalu menang).
+STYLE_DEFAULTS = {"style-08": {"voice_speed": 1.2, "jeda": 0.1, "jeda_dalam": 0.14, "backsound": True}}
+
+
+def opt(cfg, key, default=None):
+    """Ambil setelan dari JSON, kalau tidak ada dari STYLE_DEFAULTS style itu."""
+    if key in cfg:
+        return cfg[key]
+    return STYLE_DEFAULTS.get(cfg.get("style"), {}).get(key, default)
 
 
 def retime(cfg, durs, min_gap=0.25, tail=1.8):
@@ -354,12 +363,13 @@ def retime(cfg, durs, min_gap=0.25, tail=1.8):
     (tempo rapat ala video viral), kalau tidak ada: jeda dari naskah dipertahankan (minimal min_gap)."""
     vo = cfg["voiceover"]
     cps = float(cfg.get("caption_cps", 15.5))
-    tail = float(cfg.get("jeda_akhir", tail))
+    tail = float(opt(cfg, "jeda_akhir", tail))
+    jeda = opt(cfg, "jeda")
     est = [float(v.get("dur", len(re.sub(r"\[[^\]]*\]\s*", "", v.get("tts", v["text"]))) / cps)) for v in vo]
     gaps = []
     for i in range(len(vo) - 1):
-        if "jeda" in vo[i] or "jeda" in cfg:
-            gaps.append(max(0.0, float(vo[i].get("jeda", cfg.get("jeda")))))
+        if "jeda" in vo[i] or jeda is not None:
+            gaps.append(max(0.0, float(vo[i].get("jeda", jeda))))
         else:
             gaps.append(max(min_gap, float(vo[i + 1]["t0"]) - float(vo[i]["t0"]) - est[i]))
     t = float(vo[0]["t0"])
@@ -384,7 +394,7 @@ def main():
     ap.add_argument("--regen", action="store_true", help="buat ulang semua audio walau sudah ada")
     ap.add_argument("--repick", action="store_true", help="pilih ulang suara otomatis")
     ap.add_argument("--audio-dir", help="pakai file audio yang sudah ada (urut nama: 01, 02, ...) alih-alih TTS")
-    ap.add_argument("--sync", action="store_true", help="sesuaikan timing video ke durasi suara (default style-06/07)")
+    ap.add_argument("--sync", action="store_true", help="sesuaikan timing video ke durasi suara (default style-06/07/08)")
     ap.add_argument("--no-sync", action="store_true", help="jangan render ulang video")
     ap.add_argument("--fake-tts", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
@@ -426,7 +436,7 @@ def run(a):
         voices = dict(fixed)
     else:
         voices = pick_voices(key, roles, fixed, cache_file)
-    speed = cfg.get("voice_speed", {})
+    speed = opt(cfg, "voice_speed", {})
 
     def spd(who):
         return float(speed.get(who, 1.0)) if isinstance(speed, dict) else float(speed)
@@ -466,7 +476,7 @@ def run(a):
         return
     sync = (a.sync or (cfg.get("style") in AUTO_SYNC and not a.video)) and not a.no_sync and cfg.get("voiceover")
     # Fish sudah dipercepat lewat API; ElevenLabs & rekaman sendiri dipercepat di sini (nada tetap).
-    jd = cfg.get("jeda_dalam")
+    jd = opt(cfg, "jeda_dalam")
     for n, c in enumerate(clips, start=1):
         post = 1.0 if (not given and not str(voices.get(c["who"], "")).startswith("elevenlabs:")) else spd(c["who"])
         if abs(post - 1) > 1e-3 or jd:
@@ -488,7 +498,7 @@ def run(a):
     print("Menempel suara ke video ...")
     stems = [video.parent / f".{video.stem}-scenes" / f for f in ("bed.wav", "sfx.wav")]
     stems = stems if all(f.exists() and abs(duration(f) - duration(video)) < 2.5 for f in stems) else None
-    mix(video, clips, out, duck=bool(cfg.get("backsound", cfg.get("style") != "style-07")), stems=stems,
+    mix(video, clips, out, duck=bool(opt(cfg, "backsound", cfg.get("style") != "style-07")), stems=stems,
         music_vol=float(cfg.get("musik_volume", 0.13)))
     print(f"Selesai: {out}")
 

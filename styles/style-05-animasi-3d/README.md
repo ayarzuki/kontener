@@ -53,3 +53,9 @@ Tokoh yang sama dengan warna baju lain, kartu data, subtitle kata-per-kata, poll
    `posters`), dan `extras(t)` menambah benda 3D (contoh: panah merah jatuh di `pasar-merah.py`).
 4. Selalu cek `--preview` dulu. Render penuh 3D 30 fps memakan waktu sekitar 1 detik per frame, jadi kira-kira
    8–12 menit di laptop.
+
+## Hook
+
+Hook ada di `hook` / `headline` (teks POV di t0 0). Frame pertama: Nara dekat kamera dengan ekspresi jelas. POV paling kuat kalau ada jam/tanggal + taruhan ("POV: jam 23.47, bimbingan jam 8 pagi, Bab 2 masih kosong").
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.

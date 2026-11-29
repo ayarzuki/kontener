@@ -45,6 +45,17 @@ def _init(cfg, style_dir):
     _R = _STYLE.Renderer(cfg)
 
 
+def _hook_report(cfg):
+    """Cek hook generik untuk semua style (hook.py, panduan di HOOK.md). Tidak memblokir render."""
+    try:
+        import hook
+    except ImportError:
+        return
+    print("Cek hook (panduan: HOOK.md):")
+    for line in hook.laporan(cfg):
+        print("  " + line)
+
+
 def _report():
     """Cetak laporan cek resep (style yang punya `cek_viral`, mis. style-07)."""
     if hasattr(_R, "cek_viral"):
@@ -87,6 +98,7 @@ def main():
     slug = kpath.stem
     outdir = ROOT / "output"
     outdir.mkdir(exist_ok=True)
+    _hook_report(cfg)
 
     if a.preview:
         _init(cfg, str(style_dir))
@@ -119,6 +131,8 @@ def main():
 
     music = load_module(style_dir, "music")
     wav = work / "music.wav"
+    for stem in ("bed.wav", "sfx.wav"):  # stem lama (style lain) jangan sampai dipakai voice.py
+        (work / stem).unlink(missing_ok=True)
     music.make_music(wav, total, cuts, cfg=cfg)
 
     lst = work / "list.txt"

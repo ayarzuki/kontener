@@ -24,6 +24,7 @@ python voice.py konten\a.json konten\b.json          # beberapa video sekaligus,
 python voice.py konten\<nama>.json --audio-dir <folder>  # pakai rekaman/unduhan sendiri (01.mp3, 02.mp3, ...)
 python voice.py konten\<nama>.json --video output\X.mp4   # beri suara ke video tertentu
 python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + ID
+python hook.py konten\*.json                         # audit hook semua konten (7 aturan, lihat HOOK.md)
 ```
 
 - Butuh `ffmpeg` di PATH (sudah terpasang via winget).
@@ -31,18 +32,21 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 - API key: `voice.py` mencari env `ELEVENLABS_API_KEY` / `FISH_AUDIO_API_KEY`, lalu file **`.env` di folder repo**
   (Zuki sudah menyimpan `ELEVENLABS_API_KEY` di sana), lalu `~/.config/kontener/*.env`. `.env` & `.env.*` ada di
   `.gitignore`. **Jangan pernah** mencetak, menyalin, membaca isinya ke chat, meng-upload, atau meng-commit key.
-- Style-06 & style-07: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
+- Style-06, style-07 & style-08: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
   video, lalu menempel suara (satu perintah, tanpa atur timing manual). `--no-sync` untuk mematikan.
 - Sandbox Claude & VM laptop (device_bash) belum bisa menjangkau api.elevenlabs.io. Jalur paling simpel: Claude siapkan
   video + JSON (push + sinkron ke laptop), Zuki jalankan satu perintah `python voice.py konten\<nama>.json` di
   PowerShell (key otomatis dari `.env`, tanpa unduh manual). Kalimat yang tidak berubah tidak dibuat ulang (cache).
-- Tempo (style-06/07): `"voice_speed": 1.2` (dipercepat tanpa ubah nada; rubberband kalau ada di ffmpeg),
-  `"jeda": 0.1` antar kalimat, `"jeda_dalam": 0.14`. Video viral ±5,3+ suku kata/dtk dan tidak pernah hening.
+- Tempo: `"voice_speed": 1.2` (dipercepat tanpa ubah nada; rubberband kalau ada di ffmpeg), `"jeda": 0.1` antar
+  kalimat, `"jeda_dalam": 0.14`. Default otomatis di style-08; style lain boleh menulisnya di JSON.
+  Video viral ±5,3+ suku kata/dtk dan tidak pernah hening.
 
 ## Struktur
 
 - `build.py` — JSON konten → MP4. Memilih style dari key `"style"` (`style-01`, `style-02`, …).
-- `voice.py` — TTS Fish Audio per kalimat (ada cache), lalu ditempel ke video dengan ducking musik.
+- `voice.py` — TTS Fish Audio / ElevenLabs per kalimat (ada cache), lalu ditempel ke video dengan ducking musik.
+- `hook.py` + **`HOOK.md`** — cek hook generik untuk semua style (dicetak `build.py` sebagai "Cek hook") dan panduan
+  hook: data, 7 aturan, rumus, field hook per style, audit + usulan hook semua konten.
 - `konten/*.json` — satu file = satu video. `_template.json` = template style-01.
 - `styles/style-01-synthwave-fakta/` — listicle "N fakta" synthwave + polling A/B. Panduan: README di folder itu.
 - `styles/style-02-ps2-cutscene/` — skit komedi 3D low-poly ala cutscene PS2 + subtitle. Koreografi per skit
@@ -59,10 +63,13 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
   (`build(ctx)` → elemen, potongan, durasi). Render cepat (±30 dtk).
 - `styles/style-07-label-melayang/` — cerita "Apa yang terjadi kalau kamu bisa lihat … semua orang?": tokoh kepala
   bulat dengan label emas melayang di atas kepala, kamera bergerak, 60 fps, subtitle 1–2 kata, CTA pancing komentar
-  (`"cta": {"mode": "kepo"|"terbuka"}`), `"backsound": true` = bed lo-fi pop dari kode yang ikut mood + efek musikal
-  (pop bernada, riser/impact, whoosh); `false` = SFX saja. Musik di-duck saat narasi, efek pop tetap utuh.
+  (`"cta": {"mode": "kepo"|"terbuka"}`). Versi awal: tempo narasi normal, default tanpa backsound (SFX pop-up saja).
   Resep dari video viral "gaji kantor"; `build.py` mencetak "Cek resep viral"
   (semua harus [OK]). Cerita di `cerita/<nama>.py`. Render ±25 ms/frame. Panduan: README di folder itu.
+- `styles/style-08-label-cepat/` — style-07 versi **cepat + bermusik** (dipakai progres-angkatan & saldo-tanggal-tua):
+  default `voice_speed` 1.2, jeda 0,1 dtk, bed lo-fi pop dari kode yang ikut mood + efek musikal (pop bernada,
+  riser/impact, whoosh); musik di-duck saat narasi, efek tetap utuh. Cek resep viral lebih ketat (shot ≤ 2,6 dtk,
+  tempo ≥ 5,2 suku kata/dtk). Cerita di `cerita/<nama>.py` (terpisah dari style-07). Panduan: README di folder itu.
 - `output/` — hasil render, tidak masuk git.
 
 ## Alur membuat video baru
@@ -73,8 +80,12 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 2. Salin JSON contoh dari style yang dipakai (`gta-vi.json` / `_template.json` untuk style-01,
    `sidang-skripsi.json` untuk style-02, `sejarah-rujukan.json` untuk style-03, `lofi-bab2.json` untuk style-04,
    `malam-bimbingan.json` / `anthropic-turun.json` untuk style-05, `mindset-es-teh.json` / `bocor-halus.json` untuk
-   style-06, `progres-angkatan.json` untuk style-07), isi kontennya. Style-05/06/07 juga butuh file cerita baru.
-3. `--preview`, **lihat PNG-nya** (teks tidak boleh tabrakan/terpotong), baru render penuh.
+   style-06, `progres-angkatan.json` / `saldo-tanggal-tua.json` untuk style-08 — untuk style-07 salin yang sama, ganti
+   `"style"` ke `style-07` dan hapus `voice_speed`/`jeda`/`jeda_dalam`/`backsound`), isi kontennya.
+   Style-05/06/07/08 juga butuh file cerita baru (di folder `cerita/`/`stories/` style itu).
+3. **Tulis hook dulu** (HOOK.md: 3 versi, pilih yang terkuat), jalankan `python hook.py konten\<nama>.json` sampai
+   7/7, lalu cek daftar manual di HOOK.md (frame pertama, taruhan ≤ 10 dtk, janji dibayar).
+   Lalu `--preview`, **lihat PNG-nya** (teks tidak boleh tabrakan/terpotong; PNG pertama = frame hook), baru render penuh.
 4. Kalau perlu suara: isi `voiceover` (style-01/03/04/05/06/07) atau pakai `lines` (+ `tts`, `extra_voiceover`) untuk style-02,
    lalu `voice.py`. Pastikan tidak ada peringatan "kalimat … > slot"; kalau ada, padatkan teks atau naikkan
    `voice_speed`.
@@ -93,6 +104,9 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 - Konten keuangan: selalu tampilkan "bukan nasihat investasi/keuangan"; angka karangan diberi label
   "ilustrasi" dan hitungannya harus konsisten; angka pasar wajib dicek ke sumber + tanggal.
 - Hook boleh memancing komentar, tapi jangan pakai stereotip SARA.
+- **Hook (semua style)**: mulai ≤ 0,5 dtk, teks di layar sejak frame pertama, ≤ 95 huruf / ≤ 6 dtk, sapa penonton
+  (kamu/-mu, aku/-ku, POV), ≥ 2 pancingan (pertanyaan, angka, kontras, taruhan), tanpa basa-basi/"ini N fakta",
+  merek belum disebut. Detail, rumus, dan usulan perbaikan tiap konten: `HOOK.md`.
 
 ## Aturan suara (Fish Audio)
 
@@ -101,7 +115,7 @@ python voice.py konten\<nama>.json --list-voices     # daftar suara Indonesia + 
 - ElevenLabs: tulis `"voices": {"narator": "elevenlabs:<voice_id>"}`, model di `"tts_model"` (default `eleven_v4`,
   turun otomatis ke v3/multilingual_v2). Suara Citra (wanita muda, Indonesia) = `elevenlabs:RbNgJzKAV7jpYJNtCBpj`.
   Suara honeypie (wanita muda, Indonesia, ramah) = `elevenlabs:3AwU3nHsI4YWeBJbz6yn` — pilihan Zuki untuk narasi
-  style-07 (progres-angkatan, saldo-tanggal-tua). Voice Library tidak bisa dipakai via API di akun free tier.
+  style-07/08 (progres-angkatan, saldo-tanggal-tua). Voice Library tidak bisa dipakai via API di akun free tier.
 - Suara yang sudah dipakai & aman: narator `248cf6d6ff744c2ba09d379de5c118ae` (Toren),
   wanita `d36af9647ef647118c64b23b97087838` (Narator Indonesia),
   pria paruh baya `6d7909c639cc40499a4e9f8ed219136d` (Agus Iki),

@@ -40,3 +40,9 @@ Teks otomatis dijadikan kapital.
 
 Lo-fi hip-hop orisinal 80 BPM dengan swing, Rhodes, dan bass. Ada juga suara hujan, kresek vinyl, guntur,
 bunyi notifikasi retro, dan arpeggio saat CTA muncul. Target −17 LUFS.
+
+## Hook
+
+Hook ada di `captions[0]`, `title`, `voiceover[0]` (mulai ≤ 0,5 dtk). Study-with-me tetap butuh taruhan: timer + target, mis. "25 menit. Bab 2 harus nyambung sebelum timer ini habis. Kamu ikut?" — bukan "Temani aku…".
+
+`build.py` mencetak **Cek hook** (7 aturan, semua style). Rumus, daftar cek manual, dan audit semua konten: `HOOK.md` di root repo. Cek cepat: `python hook.py konten\<nama>.json`.
