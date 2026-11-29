@@ -109,6 +109,7 @@ suara baru (kredit ElevenLabs/Fish). Terapkan saat konten itu mau diunggah ulang
 | sidang-skripsi | 02 | 7/7 | – | Pertahankan (POV + ancaman di dialog pertama) |
 | progres-angkatan | 08 | 7/7 | – | Pertahankan (rumus "bagaimana kalau" dari video viral) |
 | saldo-tanggal-tua | 08 | 7/7 | – | Pertahankan |
+| peran-perundungan | 08 | 7/7 | – | Pertahankan (rumus "bagaimana kalau" + taruhan nyata di kalimat ke-2) |
 
 Semua usulan lolos 7/7 di `hook.py`. Angkanya sudah dicocokkan dengan isi video masing-masing (Rp15 jt vs Rp495 jt
 = 33×; Rp0 vs Rp115 jt; Rp310 jt = rata-rata **total biaya pegawai**, bukan gaji yang dibawa pulang, sama seperti di

@@ -2,7 +2,7 @@
 
 "backsound": true  (default) -> bed musik (Rhodes hangat, bass, boom-bap lembut, TANPA melodi utama) yang ikut suasana:
                       hook = akor tipis + riser, potongan pertama = "drop" (drum masuk), "tegang" = drum hilang
-                      (detak jam + pad gelap), "bangkit"/"menang" = riser + impact, drum & clap kembali.
+                      (detak jam + pad gelap), "duka" = pad + Rhodes pelan tanpa drum/detak (topik sensitif), "bangkit"/"menang" = riser + impact, drum & clap kembali.
 "backsound": false -> efek suara saja (pop bernada, ding, notif, dll.), tanpa musik & tanpa whoosh potongan.
 
 Semua bunyi dibuat dengan kode (tanpa sampel/lagu pihak lain). Semua nada di kunci C mayor supaya efek pop
@@ -28,6 +28,8 @@ PROG = {
     "bangkit": [(41, [53, 57, 60, 64]), (43, [55, 59, 62, 65]), (40, [52, 55, 59, 62]), (45, [55, 60, 64, 67])],
     # Fmaj7 G7 Em7 Am7
     "menang": [(48, [55, 59, 64, 67]), (45, [57, 60, 64, 67]), (41, [57, 60, 64, 69]), (43, [55, 59, 62, 67])],
+    # Am(add9) Fmaj7 Cmaj7 G6 — pelan & hormat (berita duka, topik sensitif)
+    "duka": [(45, [55, 59, 60, 64]), (41, [53, 57, 60, 64]), (48, [52, 55, 59, 64]), (43, [55, 59, 62, 64])],
 }
 PENTA = [72, 74, 76, 79, 81, 84, 86, 88, 91]  # C mayor pentatonik — nada pop label
 
@@ -230,7 +232,16 @@ def make_music(path, total, cuts, cfg=None, seed=21):
             root, ch = PROG[md][bar_i % 4]
             hum = rng.normal(0, 0.004)
             fill = bar_i % 4 == 3
-            if md == "tegang":
+            if md == "duka":  # tanpa drum, tanpa detak: pad + Rhodes pelan satu kali per bar
+                if s16 == 0:
+                    put(BL, BR, pad([m - 12 for m in ch], 16 * STEP + 0.4), t, 0.13)
+                    bed(bass(root, 14 * STEP), t, 0.12)
+                    for k_, m in enumerate(ch):
+                        r = rhodes(m, 12 * STEP, 0.42)
+                        i0 = int((t + 0.03 * k_) * SR)
+                        j0 = min(n, i0 + len(r))
+                        chords[i0:j0] += r[:j0 - i0]
+            elif md == "tegang":
                 if s16 == 0:
                     p = pad([m - 12 for m in ch], 16 * STEP + 0.4)
                     put(BL, BR, p, t, 0.16)
@@ -292,7 +303,9 @@ def make_music(path, total, cuts, cfg=None, seed=21):
             if tm <= drop + 0.5 or md == prev:
                 prev = md
                 continue
-            if md == "tegang":
+            if md == "duka":
+                bed(kit.down, tm - len(kit.down) / SR, 0.08)
+            elif md == "tegang":
                 bed(kit.down, tm - len(kit.down) / SR, 0.14)
                 bed(kit.impact, tm, 0.24)
             else:

@@ -104,6 +104,11 @@ python hook.py konten\*.json                         # audit hook semua konten (
 - Konten keuangan: selalu tampilkan "bukan nasihat investasi/keuangan"; angka karangan diberi label
   "ilustrasi" dan hitungannya harus konsisten; angka pasar wajib dicek ke sumber + tanggal.
 - Hook boleh memancing komentar, tapi jangan pakai stereotip SARA.
+- **Topik tragedi/kekerasan nyata** (mis. perundungan yang menewaskan anak): sebut singkat dengan sumber + tanggal,
+  tanpa nama/inisial/sekolah anak (UU 11/2012 SPPA), tanpa adegan kekerasan, jangan memanaskan amarah ke pelaku/
+  keluarganya, **tanpa promosi produk** (brand cukup watermark), tutup dengan kanal bantuan resmi (SAPA 129: telepon
+  129 / WA 08111-129-129; satgas sekolah/kampus). Cerita = fiksi. Musik style-08 pakai mood `"duka"`.
+  Contoh: `konten/peran-perundungan.json`.
 - **Hook (semua style)**: mulai ≤ 0,5 dtk, teks di layar sejak frame pertama, ≤ 95 huruf / ≤ 6 dtk, sapa penonton
   (kamu/-mu, aku/-ku, POV), ≥ 2 pancingan (pertanyaan, angka, kontras, taruhan), tanpa basa-basi/"ini N fakta",
   merek belum disebut. Detail, rumus, dan usulan perbaikan tiap konten: `HOOK.md`.

@@ -46,6 +46,8 @@ hangat, bass, boom-bap lembut, **tanpa melodi utama** (musik pizzicato + bel yan
 - hook: akor tipis ala telepon + riser → potongan pertama = **drop** (drum masuk + impact);
 - `MOOD` "tegang": drum hilang, tinggal pad gelap + detak jantung + detak jam (downlifter + boom saat masuk);
 - "bangkit" / "menang": riser + impact, drum & clap kembali; "menang" ditambah kilau marimba;
+- "duka": pad + Rhodes pelan, tanpa drum/detak/impact — untuk berita duka/topik sensitif (dipakai
+  `peran-perundungan`);
 - fill kecil tiap 4 bar, penutup akor menggantung.
 
 Efek suara selalu ada: **pop bernada** saat label muncul (C mayor pentatonik; pop beruntun naik seperti tangga

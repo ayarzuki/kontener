@@ -1,0 +1,163 @@
+{
+  "style": "style-08",
+  "story": "peran-perundungan",
+  "caption_cps": 19.0,
+  "backsound": true,
+  "cta": {
+    "mode": "terbuka",
+    "kata": "PEMBELA"
+  },
+  "footer": "Dosenku • cerita fiksi, terinspirasi kasus nyata • SAPA 129",
+  "voices": {
+    "narator": "elevenlabs:3AwU3nHsI4YWeBJbz6yn"
+  },
+  "voice_speed": 1.2,
+  "jeda": 0.1,
+  "jeda_dalam": 0.14,
+  "musik_volume": 0.13,
+  "voice_note": "ElevenLabs voice honeypie (3AwU3nHsI4YWeBJbz6yn), model eleven_v4",
+  "catatan_etika": [
+    "Kasus Malang hanya disebut singkat sebagai konteks: tanpa nama korban/tersangka/sekolah, tanpa adegan kekerasan (UU 11/2012 SPPA melarang identitas anak dipublikasikan).",
+    "Cerita Kevin & Bima fiksi, latar kampus; tidak meniru kronologi kasus nyata.",
+    "Tanpa promosi produk; brand hanya watermark/footer. Penutup = ajakan jadi pembela + kanal lapor resmi."
+  ],
+  "sumber": [
+    "CNN Indonesia, 'Fakta-fakta Kasus Bully Berujung Maut Siswi di Malang', 29 Nov 2026",
+    "Craig, W. & Pepler, D. (1997). Observations of bullying and victimization in the school yard. (teman sebaya terlibat di 85% kejadian)",
+    "Hawkins, D. L., Pepler, D. J., & Craig, W. M. (2001). Naturalistic observations of peer interventions in bullying. Social Development, 10, 512-527. (57% berhenti dalam 10 detik saat teman membela)",
+    "KemenPPPA: SAPA 129 — telepon 129, WhatsApp 08111-129-129"
+  ],
+  "voiceover": [
+    {
+      "text": "Apa yang terjadi kalau kamu bisa lihat peran semua orang saat ada yang dirundung?",
+      "t0": 0.0,
+      "dur": 4.26,
+      "max": 4.26
+    },
+    {
+      "text": "Minggu ini Malang berduka. Seorang siswi 17 tahun meninggal, diduga dirundung teman sebayanya.",
+      "tts": "Minggu ini Malang berduka. Seorang siswi tujuh belas tahun meninggal, diduga dirundung teman sebayanya.",
+      "t0": 4.36,
+      "dur": 5.42,
+      "max": 5.42
+    },
+    {
+      "text": "Perundungan jarang dimulai dari pukulan. Biasanya dari candaan, dan dari orang-orang yang diam.",
+      "t0": 9.88,
+      "dur": 5.0,
+      "max": 5.0
+    },
+    {
+      "text": "Senin pagi, kamu masuk kampus. Di atas kepala setiap orang, ada label perannya.",
+      "t0": 14.98,
+      "dur": 4.16,
+      "max": 4.16
+    },
+    {
+      "text": "Kevin, yang paling rame? Labelnya: CUMA BERCANDA.",
+      "tts": "Kevin, yang paling rame? Labelnya: cuma bercanda.",
+      "t0": 19.24,
+      "dur": 2.58,
+      "max": 2.58
+    },
+    {
+      "text": "Bima, yang selalu duduk sendirian? Labelnya: 40 hari sendirian.",
+      "tts": "Bima, yang selalu duduk sendirian? Labelnya: empat puluh hari sendirian.",
+      "t0": 21.92,
+      "dur": 3.79,
+      "max": 3.79
+    },
+    {
+      "text": "Diam-diam, Kevin merekam Bima, lalu mengirimnya ke grup kelas.",
+      "t0": 25.81,
+      "dur": 3.26,
+      "max": 3.26
+    },
+    {
+      "text": "37 orang membaca. 12 orang tertawa. Nggak ada yang bilang berhenti.",
+      "tts": "Tiga puluh tujuh orang membaca. Dua belas orang tertawa. Nggak ada yang bilang berhenti.",
+      "t0": 29.17,
+      "dur": 4.63,
+      "max": 4.63
+    },
+    {
+      "text": "Label mereka berubah. Yang tertawa: IKUT KETAWA. Yang cuma membaca: PENONTON.",
+      "tts": "Label mereka berubah. Yang tertawa: ikut ketawa. Yang cuma membaca: penonton.",
+      "t0": 33.9,
+      "dur": 4.05,
+      "max": 4.05
+    },
+    {
+      "text": "Lalu kamu lihat ke atas kepalamu sendiri.",
+      "t0": 38.05,
+      "dur": 2.16,
+      "max": 2.16
+    },
+    {
+      "text": "PENONTON.",
+      "tts": "Penonton.",
+      "t0": 40.31,
+      "dur": 0.8,
+      "max": 0.8
+    },
+    {
+      "text": "Penelitian menemukan, teman sebaya ada di 85% kejadian perundungan.",
+      "tts": "Penelitian menemukan, teman sebaya ada di delapan puluh lima persen kejadian perundungan.",
+      "t0": 41.21,
+      "dur": 4.68,
+      "max": 4.68
+    },
+    {
+      "text": "Tapi kalau satu orang saja membela, lebih dari separuhnya berhenti dalam 10 detik.",
+      "tts": "Tapi kalau satu orang saja membela, lebih dari separuhnya berhenti dalam sepuluh detik.",
+      "t0": 45.99,
+      "dur": 4.58,
+      "max": 4.58
+    },
+    {
+      "text": "Besoknya, Kevin mulai lagi.",
+      "t0": 50.67,
+      "dur": 1.42,
+      "max": 1.42
+    },
+    {
+      "text": "Kali ini kamu nggak diam. Kamu duduk di sebelah Bima.",
+      "t0": 52.19,
+      "dur": 2.79,
+      "max": 2.79
+    },
+    {
+      "text": "Kevin bilang, bercanda doang. Kamu jawab: kalau yang ketawa cuma satu pihak, itu bukan bercanda.",
+      "t0": 55.08,
+      "dur": 5.05,
+      "max": 5.05
+    },
+    {
+      "text": "Satu per satu, label PENONTON berubah jadi PEMBELA.",
+      "tts": "Satu per satu, label penonton berubah jadi pembela.",
+      "t0": 60.23,
+      "dur": 2.68,
+      "max": 2.68
+    },
+    {
+      "text": "Sorenya, kalian lapor ke satgas kampus. Bareng-bareng, bukan sendirian.",
+      "t0": 63.01,
+      "dur": 3.74,
+      "max": 3.74
+    },
+    {
+      "text": "Kalau kamu atau temanmu dirundung, jangan diam. Hubungi SAPA 129, atau satgas di sekolah dan kampusmu.",
+      "tts": "Kalau kamu atau temanmu dirundung, jangan diam. Hubungi Sapa satu dua sembilan, atau satgas di sekolah dan kampusmu.",
+      "t0": 66.85,
+      "dur": 6.11,
+      "max": 6.11
+    },
+    {
+      "text": "Label di atas kepalamu sekarang apa? Kalau kamu pilih jadi pembela, tulis PEMBELA di komen.",
+      "tts": "Label di atas kepalamu sekarang apa? Kalau kamu pilih jadi pembela, tulis pembela di komen.",
+      "t0": 73.06,
+      "dur": 4.79,
+      "max": 4.79
+    }
+  ]
+}

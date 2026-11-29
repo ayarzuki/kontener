@@ -411,7 +411,10 @@ class Renderer:
                     im2.putalpha(im2.getchannel("A").point(lambda v: int(v * a)))
                 self.paste(base, im2, e["x"] - im2.width / 2, e["y"] - im2.height / 2)
             elif k == "tagbesar":
-                txt, tier = keyed(e["keys"], t)
+                kv = keyed(e["keys"], t)
+                if kv is None:  # kunci pertama belum tiba
+                    continue
+                txt, tier = kv
                 im = self.ui_img(("tb", txt, tier), lambda: art.label(txt, tier, e.get("size", 46)))
                 s = back(u / 0.35) * e.get("s", 1.6) / art.M
                 s = min(s, (W - 80) / im.width * back(u / 0.35))
