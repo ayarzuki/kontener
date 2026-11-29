@@ -1,0 +1,145 @@
+{
+  "style": "style-09",
+  "story": "anatomi-bullying",
+  "series": [
+    "Anatomi",
+    "Kasus"
+  ],
+  "series_accent": [
+    248,
+    198,
+    66
+  ],
+  "footer": "Dosenku • dosenku.biz.id • Edukasi & Riset Akademik",
+  "caption_cps": 14.2,
+  "backsound": true,
+  "musik_volume": 0.14,
+  "voices": {
+    "narator": "elevenlabs:3AwU3nHsI4YWeBJbz6yn"
+  },
+  "voice_speed": 1.2,
+  "jeda": 0.1,
+  "jeda_dalam": 0.14,
+  "voice_note": "ElevenLabs voice honeypie (3AwU3nHsI4YWeBJbz6yn), nada empatik & tenang, model eleven_v4",
+  "voiceover": [
+    {
+      "t0": 0.0,
+      "text": "Tragedi di Malang bukan yang pertama. Kalau kamu lihat bullying, kamu diam?",
+      "tts": "Tragedi di Malang bukan yang pertama. Kalau kamu lihat bullying, kamu diam?",
+      "dur": 4.01,
+      "max": 4.01
+    },
+    {
+      "t0": 4.11,
+      "text": "25 November 2026 di Malang, seorang siswi SMA meninggal usai dikeroyok sesama remaja.",
+      "tts": "Dua puluh lima November dua ribu dua puluh enam di Malang, seorang siswi S-M-A meninggal usai dikeroyok sesama remaja.",
+      "dur": 6.63,
+      "max": 6.63
+    },
+    {
+      "t0": 10.84,
+      "text": "Tapi polisi menemukan dua rekaman kekerasan lain terhadap korban sebelum malam itu.",
+      "dur": 4.75,
+      "max": 4.75
+    },
+    {
+      "t0": 15.69,
+      "text": "Artinya ini bukan kejadian mendadak — ini pola berulang seperti gunung es.",
+      "dur": 4.73,
+      "max": 4.73
+    },
+    {
+      "t0": 20.52,
+      "text": "Data JPPI mencatat kekerasan di sekolah melonjak dari 91 kasus di 2020 jadi 641 di 2025.",
+      "tts": "Data J-P-P-I mencatat kekerasan di sekolah melonjak dari sembilan puluh satu kasus di dua ribu dua puluh, jadi enam ratus empat puluh satu di dua ribu dua puluh lima.",
+      "dur": 9.17,
+      "max": 9.17
+    },
+    {
+      "t0": 29.79,
+      "text": "Kenapa bisa terus berulang sampai fatal? Mari kita bongkar anatominya.",
+      "dur": 4.07,
+      "max": 4.07
+    },
+    {
+      "t0": 33.96,
+      "text": "Lapisan pertama: ejekan kecil yang selalu dibilang cuma bercanda.",
+      "dur": 3.81,
+      "max": 3.81
+    },
+    {
+      "t0": 37.87,
+      "text": "Lapisan kedua: saat mulai fisik, orang sekitar malah merekam, bukan melerai.",
+      "dur": 4.61,
+      "max": 4.61
+    },
+    {
+      "t0": 42.58,
+      "text": "Lapisan ketiga: korban memilih diam karena takut diancam dan nggak dipercaya.",
+      "dur": 4.32,
+      "max": 4.32
+    },
+    {
+      "t0": 47.0,
+      "text": "Lihat dari atas: pelaku jarang sendirian — mereka kuat karena lingkaran penonton yang diam.",
+      "dur": 5.14,
+      "max": 5.14
+    },
+    {
+      "t0": 52.24,
+      "text": "Tapi cukup satu orang keluar dari lingkaran diam itu, polanya langsung berubah.",
+      "dur": 4.68,
+      "max": 4.68
+    },
+    {
+      "t0": 57.02,
+      "text": "Jadi kalau kamu jadi saksi, ada tiga langkah nyata buat memutus rantainya.",
+      "dur": 4.44,
+      "max": 4.44
+    },
+    {
+      "t0": 61.56,
+      "text": "Pertama, jangan ikut merekam atau tertawa — dekati korban dan ajak ke tempat aman.",
+      "dur": 5.22,
+      "max": 5.23
+    },
+    {
+      "t0": 66.89,
+      "text": "Kedua, simpan bukti untuk laporan resmi, bukan untuk disebar atau main hakim sendiri.",
+      "dur": 5.31,
+      "max": 5.31
+    },
+    {
+      "t0": 72.3,
+      "text": "Ketiga, laporkan ke TPPK sekolah, guru BK, atau layanan SAPA 129 KemenPPPA.",
+      "tts": "Ketiga, laporkan ke T-P-P-K sekolah, guru B-K, atau layanan Sapa satu dua sembilan Kemen-P-P-P-A.",
+      "dur": 7.0,
+      "max": 7.0
+    },
+    {
+      "t0": 79.4,
+      "text": "Dan buat orang tua serta guru: dengarkan dulu tanpa menyalahkan, sekecil apa pun ceritanya.",
+      "dur": 5.79,
+      "max": 5.79
+    },
+    {
+      "t0": 85.29,
+      "text": "Satu orang yang peduli hari ini bisa menyelamatkan satu nyawa besok.",
+      "dur": 3.81,
+      "max": 3.81
+    },
+    {
+      "t0": 89.2,
+      "text": "Kalau kamu lagi riset atau bikin skripsi soal bullying dan kesehatan mental, cari rujukan jurnal aslinya yang ber-DOI di Dosenku.",
+      "tts": "Kalau kamu lagi riset atau bikin skripsi soal bullying dan kesehatan mental, cari rujukan jurnal aslinya yang ber-de-o-i di Dosenku.",
+      "dur": 7.51,
+      "max": 7.51
+    },
+    {
+      "t0": 96.81,
+      "text": "Menurutmu, apa yang paling kurang di sekolah kita biar bullying berhenti? Tulis di komentar.",
+      "dur": 4.73,
+      "max": 6.43
+    }
+  ]
+}

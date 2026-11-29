@@ -14,6 +14,9 @@ menghasilkan video MP4 vertikal (1080×1920, 30 fps) lengkap dengan musik dan wa
 | `style-04` | [Lo-fi Pixel Study](styles/style-04-lofi-pixel/) | Loop "study with me" pixel art: kamar kos hujan, musik lo-fi, timer pomodoro, notifikasi & CTA produk | [`konten/lofi-bab2.json`](konten/lofi-bab2.json) |
 | `style-05` | [3D Animasi Sinematik](styles/style-05-animasi-3d/) | Film pendek 3D rasa film animasi bioskop (tokoh orisinal berhijab, kamar kos), bisa untuk cerita produk atau berita dengan kartu data + polling | [`konten/malam-bimbingan.json`](konten/malam-bimbingan.json), [`konten/anthropic-turun.json`](konten/anthropic-turun.json) |
 | `style-06` | [Kartun Flat](styles/style-06-kartun-flat/) | Gaya gambar explainer viral "money mindset": tokoh flat, rumus diketik, angka berhitung, stempel istilah, pita subtitle. Jumlah tokoh & alur bebas | [`konten/mindset-es-teh.json`](konten/mindset-es-teh.json), [`konten/mindset-gaji.json`](konten/mindset-gaji.json), [`konten/bocor-halus.json`](konten/bocor-halus.json) |
+| `style-07` | [Label Melayang](styles/style-07-label-melayang/) | Cerita "Apa yang terjadi kalau kamu bisa lihat … semua orang?" dengan label emas melayang di atas kepala (tempo normal, SFX saja) | [`konten/progres-angkatan.json`](konten/progres-angkatan.json) |
+| `style-08` | [Label Cepat](styles/style-08-label-cepat/) | Versi tempo cepat + bed musik lo-fi pop & efek musikal dari `style-07` | [`konten/progres-angkatan.json`](konten/progres-angkatan.json), [`konten/saldo-tanggal-tua.json`](konten/saldo-tanggal-tua.json) |
+| `style-09` | [Anatomi 3D](styles/style-09-anatomi-3d/) | Diorama low-poly 3D + potongan melintang (cutaway) dengan rantai sebab-akibat "Tapi… Jadi kamu…", callout putih, stempel dampak, subtitle karaoke sorotan kuning | [`konten/anatomi-skripsi.json`](konten/anatomi-skripsi.json) |
 
 ![Preview style-01](styles/style-01-synthwave-fakta/preview.jpg)
 

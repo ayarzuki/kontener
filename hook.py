@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 HOOK_WINDOW = 3.0  # suara/teks yang MULAI sebelum detik ini dianggap bagian hook (aturan 3 detik)
-AUTO_CAPTION = {"style-03", "style-06", "style-07", "style-08"}  # subtitle otomatis dari voiceover
+AUTO_CAPTION = {"style-03", "style-06", "style-07", "style-08", "style-09"}  # subtitle otomatis dari voiceover
 MEREK = ("dosenku", "dosenku.biz.id")
 
 SAPA = re.compile(r"(?<![\w-])(kamu|kau|lo|lu|aku|gue|gw|pov)(?![\w-])|\b\w{2,}(mu|ku)\b", re.I)  # "LO-FI" bukan sapaan

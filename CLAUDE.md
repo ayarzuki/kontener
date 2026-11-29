@@ -32,7 +32,7 @@ python hook.py konten\*.json                         # audit hook semua konten (
 - API key: `voice.py` mencari env `ELEVENLABS_API_KEY` / `FISH_AUDIO_API_KEY`, lalu file **`.env` di folder repo**
   (Zuki sudah menyimpan `ELEVENLABS_API_KEY` di sana), lalu `~/.config/kontener/*.env`. `.env` & `.env.*` ada di
   `.gitignore`. **Jangan pernah** mencetak, menyalin, membaca isinya ke chat, meng-upload, atau meng-commit key.
-- Style-06, style-07 & style-08: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
+- Style-06, style-07, style-08 & style-09: `voice.py` otomatis mengukur durasi asli tiap kalimat, menggeser `t0`/`dur` di JSON, render ulang
   video, lalu menempel suara (satu perintah, tanpa atur timing manual). `--no-sync` untuk mematikan.
 - Sandbox Claude & VM laptop (device_bash) belum bisa menjangkau api.elevenlabs.io. Jalur paling simpel: Claude siapkan
   video + JSON (push + sinkron ke laptop), Zuki jalankan satu perintah `python voice.py konten\<nama>.json` di
@@ -70,6 +70,11 @@ python hook.py konten\*.json                         # audit hook semua konten (
   default `voice_speed` 1.2, jeda 0,1 dtk, bed lo-fi pop dari kode yang ikut mood + efek musikal (pop bernada,
   riser/impact, whoosh); musik di-duck saat narasi, efek tetap utuh. Cek resep viral lebih ketat (shot ≤ 2,6 dtk,
   tempo ≥ 5,2 suku kata/dtk). Cerita di `cerita/<nama>.py` (terpisah dari style-07). Panduan: README di folder itu.
+- `styles/style-09-anatomi-3d/` — **Anatomi 3D (diorama low-poly + cutaway)** hasil analisis video viral vs tidak viral
+  di `video_sample/`: hook simulasi orang ke-2 ("Kalau kamu..."), rantai eskalasi "TAPI (masalah 3D) -> JADI KAMU (solusi 3D)",
+  kamera 3D dinamis (isometrik, cutaway bawah tanah/interior, close-up, orbit), callout penunjuk putih, stempel dampak
+  beroutline, subtitle kotak gelap + sorotan kuning per kata aktif, musik kalimba/marimba + foley fisik pure-NumPy
+  (tanpa butuh `moderngl`/`scipy`). Contoh: `konten/anatomi-skripsi.json` + `cerita/menara-skripsi.py`. Panduan: README di folder itu.
 - `output/` — hasil render, tidak masuk git.
 
 ## Alur membuat video baru

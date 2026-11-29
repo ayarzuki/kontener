@@ -346,9 +346,12 @@ def tighten(src, dst, speed=1.0, max_pause=None):
     return dst
 
 
-AUTO_SYNC = ("style-06", "style-07", "style-08")  # style yang timing ceritanya mengikuti t0/dur narasi
+AUTO_SYNC = ("style-06", "style-07", "style-08", "style-09")  # style yang timing ceritanya mengikuti t0/dur narasi
 # Nilai bawaan per style kalau tidak ditulis di JSON (JSON selalu menang).
-STYLE_DEFAULTS = {"style-08": {"voice_speed": 1.2, "jeda": 0.1, "jeda_dalam": 0.14, "backsound": True}}
+STYLE_DEFAULTS = {
+    "style-08": {"voice_speed": 1.2, "jeda": 0.1, "jeda_dalam": 0.14, "backsound": True},
+    "style-09": {"voice_speed": 1.15, "jeda": 0.1, "jeda_dalam": 0.14, "backsound": True},
+}
 
 
 def opt(cfg, key, default=None):

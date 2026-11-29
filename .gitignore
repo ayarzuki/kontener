@@ -1,4 +1,5 @@
 output/
+video_sample/
 __pycache__/
 *.pyc
 *.tmp.mp4

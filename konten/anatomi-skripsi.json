@@ -1,0 +1,159 @@
+{
+  "style": "style-09",
+  "story": "menara-skripsi",
+  "series": [
+    "Anatomi",
+    "Skripsi"
+  ],
+  "series_accent": [
+    45,
+    212,
+    191
+  ],
+  "footer": "Dosenku • dosenku.biz.id • Skripsi terarah. Dosen senang.",
+  "caption_cps": 14.5,
+  "backsound": true,
+  "musik_volume": 0.14,
+  "voices": {
+    "narator": "elevenlabs:3AwU3nHsI4YWeBJbz6yn"
+  },
+  "voice_speed": 1.15,
+  "jeda": 0.1,
+  "jeda_dalam": 0.14,
+  "voice_note": "ElevenLabs voice honeypie (3AwU3nHsI4YWeBJbz6yn, wanita muda, Indonesia), model eleven_v4",
+  "voiceover": [
+    {
+      "t0": 0.0,
+      "text": "Kalau kamu tumpuk 100 halaman, kamu udah punya skripsi?",
+      "tts": "Kalau kamu tumpuk seratus halaman, kamu udah punya skripsi?",
+      "dur": 3.19,
+      "max": 3.19
+    },
+    {
+      "t0": 3.29,
+      "text": "Lima bab, satu file, kelihatan rapi banget.",
+      "dur": 3.26,
+      "max": 3.26
+    },
+    {
+      "t0": 6.65,
+      "text": "Tapi begitu dicek dosen, pondasinya goyang — langsung ambruk!",
+      "dur": 4.25,
+      "max": 4.25
+    },
+    {
+      "t0": 11.0,
+      "text": "Masalahnya, judulmu terlalu luas dan nggak fokus.",
+      "dur": 3.52,
+      "max": 3.52
+    },
+    {
+      "t0": 14.62,
+      "text": "Jadi kamu gali pondasi yang kuat: satu topik sempit, satu masalah nyata.",
+      "dur": 4.76,
+      "max": 4.76
+    },
+    {
+      "t0": 19.48,
+      "text": "Sekarang menaramu berdiri tegak.",
+      "dur": 2.14,
+      "max": 2.13
+    },
+    {
+      "t0": 21.71,
+      "text": "Tapi pas kamu intip Bab 2 dan 3, dalamnya ternyata bolong!",
+      "tts": "Tapi pas kamu intip Bab dua dan tiga, dalamnya ternyata bolong!",
+      "dur": 4.32,
+      "max": 4.32
+    },
+    {
+      "t0": 26.13,
+      "text": "Rujukan dari blog acak gampang patah pas ditanya sumbernya.",
+      "dur": 3.54,
+      "max": 3.54
+    },
+    {
+      "t0": 29.77,
+      "text": "Jadi kamu pasang tiang penyangga dari jurnal asli yang punya DOI.",
+      "tts": "Jadi kamu pasang tiang penyangga dari jurnal asli yang punya de-o-i.",
+      "dur": 4.32,
+      "max": 4.33
+    },
+    {
+      "t0": 34.2,
+      "text": "Setiap argumen sekarang punya pijakan yang bisa dicek sendiri.",
+      "dur": 3.48,
+      "max": 3.48
+    },
+    {
+      "t0": 37.78,
+      "text": "Tapi pas Bab 4 dan 5 naik, lantainya nggak nyambung sama Bab 1.",
+      "tts": "Tapi pas Bab empat dan lima naik, lantainya nggak nyambung sama Bab satu.",
+      "dur": 4.35,
+      "max": 4.35
+    },
+    {
+      "t0": 42.23,
+      "text": "Pertanyaan di bawah, jawabannya melenceng jauh di atas.",
+      "dur": 3.8,
+      "max": 3.81
+    },
+    {
+      "t0": 46.14,
+      "text": "Jadi kamu tarik garis lurus: kerangka Bab 1 sampai 5 saling kunci.",
+      "tts": "Jadi kamu tarik garis lurus: kerangka Bab satu sampai lima saling kunci.",
+      "dur": 4.81,
+      "max": 4.81
+    },
+    {
+      "t0": 51.05,
+      "text": "Dari masalah sampai kesimpulan, semuanya satu jalur.",
+      "dur": 3.57,
+      "max": 3.57
+    },
+    {
+      "t0": 54.72,
+      "text": "Tapi hari sidang datang — penguji goyang bangunanmu dari segala arah!",
+      "dur": 4.38,
+      "max": 4.38
+    },
+    {
+      "t0": 59.2,
+      "text": "Kalau dibangun orang lain, kamu nggak tau titik lemahnya — langsung retak.",
+      "dur": 4.1,
+      "max": 4.1
+    },
+    {
+      "t0": 63.4,
+      "text": "Jadi sebelum hari H, kamu uji dulu tiap lantai pakai latihan sidang.",
+      "tts": "Jadi sebelum hari ha, kamu uji dulu tiap lantai pakai latihan sidang.",
+      "dur": 4.37,
+      "max": 4.37
+    },
+    {
+      "t0": 67.87,
+      "text": "Begitu ditanya penguji, bangunanmu tetap berdiri — tahan banting!",
+      "dur": 3.72,
+      "max": 3.72
+    },
+    {
+      "t0": 71.69,
+      "text": "Bangunan yang kamu rancang sendiri nggak bakal roboh di ruang sidang.",
+      "dur": 3.35,
+      "max": 3.35
+    },
+    {
+      "t0": 75.14,
+      "text": "Biar pondasi judul, kerangka, jurnal ber-DOI, sampai latihan sidangnya terarah, kamu bisa mulai gratis di Dosenku.",
+      "tts": "Biar pondasi judul, kerangka, jurnal ber-de-o-i, sampai latihan sidangnya terarah, kamu bisa mulai gratis di Dosenku.",
+      "dur": 7.83,
+      "max": 7.83
+    },
+    {
+      "t0": 83.07,
+      "text": "Skripsimu sekarang lagi di lantai berapa? Tulis di komentar!",
+      "dur": 3.2,
+      "max": 4.9
+    }
+  ]
+}
