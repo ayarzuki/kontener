@@ -21,6 +21,59 @@ python build.py konten\progres-angkatan.json             # video tanpa narasi (m
 python voice.py konten\progres-angkatan.json             # suara ElevenLabs (key dari .env) + tempo + timing otomatis + render ulang
 ```
 
+## Eksperimen retensi Dosenku (keputusan user 31 Des 2026, mulai episode 1 Jan 2027)
+
+Style-08 dipertahankan untuk produksi harian Dosenku karena bukti views-nya paling kuat: Instagram
+tertinggi "Daftar Pustaka 40 vs 25" 1.197 views (17 saves, 5 shares, rata-rata tonton 18 detik),
+YouTube skripsi tertinggi "Kuesioner 5 Orang" 1.720 dan "Turnitin 90%" 1.593 views. Yang diubah
+adalah struktur dan durasinya, berdasarkan diagnosis performa Instagram/TikTok:
+
+1. **Penonton terlalu cepat pergi.** TikTok median waktu tonton hanya 6 detik, completion 2% pada
+   12 video terbaru (contoh: "Salah Tempel" 488 views, rata-rata 7 dari 27 detik; "Tahun Baru vs
+   Bab 2" 137 views, 4 dari 25,5 detik). TikTok menyebut watch time dan interaksi sebagai sinyal
+   penting rekomendasi (support.tiktok.com/id/using-tiktok/exploring-videos/how-tiktok-recommends-content).
+2. **Instagram kekurangan konten yang ingin dibagikan/disimpan.** Median 31 Reel hanya 117 views,
+   skip rate median 50%; yang menonjol justru yang layak simpan (daftar pustaka di atas).
+3. **Niche belum konsisten.** Konten berita AI umum bersaing dengan konten skripsi (IG: ergonomi AI
+   2 views, karier sastra 7 views; topik skripsi konkret seperti kuesioner dan daftar pustaka lebih
+   menjanjikan — indikasi, bukan bukti sebab-akibat). Topik harian HANYA masalah skripsi konkret
+   mahasiswa S1/S2; berhenti membuat berita AI/karier umum.
+4. **Belum ada basis followers** (kedua akun 0 followers), jadi CTA harus memberi alasan mengikuti
+   seri, bukan sekadar mengunjungi website.
+
+### Struktur episode eksperimen
+
+- **Durasi total 15–25 detik** termasuk endcard (endcard dosenku.biz.id maksimal ~2 detik).
+  Naskah narasi ±200–330 karakter, 4–6 segmen. Tempo narasi Dosenku tetap natural 1.0x
+  (override default `voice_speed` 1.2 di JSON): durasi dipersingkat dengan memendekkan naskah,
+  bukan mempercepat suara.
+- **Detik pertama = konflik konkret**: kalimat narasi pertama dan teks/label besar frame pertama
+  langsung konfliknya (nama tokoh + masalah + angka bila ada), bukan judul/pengantar topik.
+- **Perkembangan sebelum detik ke-5** (eskalasi: dosbing bertanya, akibat muncul).
+- **Payoff cepat**: insight/solusi satu kalimat yang jelas, selesai sebelum ±detik 15.
+- **CTA alami Dosenku + alasan mengikuti seri**: label seri konsisten "Seri Skripsi 20 Detik" di
+  video/caption dan janji episode besok yang spesifik (mis. "Besok: 3 kalimat Bab 5 yang bikin
+  penguji berhenti bertanya. Ikuti Seri Skripsi 20 Detik."), boleh ditambah pertanyaan terbuka yang
+  jawabannya bervariasi. JANGAN meminta komentar satu kata yang sama persis secara massal (pola itu
+  yang paling mungkin memicu banned permanen @dosenkubiz pada 3 Des 2026).
+- **Selang-seling dua format** dari hari ke hari, mulai Format A pada 1 Jan 2027:
+  Format A cerita konflik pendek; Format B tips skripsi layak simpan (3 poin checklist/langkah
+  konkret terbaca besar di layar, dibuka masalahnya di detik pertama, CTA eksplisit menyimpan video
+  dan mengikuti seri).
+- **Jangan menghapus atau me-repost video lama.** Format tidak diubah di tengah seri tanpa data
+  pengukuran atau keputusan user.
+
+### Pengukuran dan target
+
+Ukur tiap episode setelah ±24 dan ±48 jam (Tebar MCP `get_post_insights`: TikTok views,
+average_view_duration, completion_rate, shares, saves, follows; Instagram views, saves, shares,
+average_view_duration, skip_rate; followers via `get_account_insights`). Metrik Instagram bisa
+terlambat tersinkron — views 0 di pagi hari belum tentu nol beneran. Data hasil ukur menentukan
+format selanjutnya.
+
+Target awal internal eksperimen (**bukan jaminan viral**): rata-rata tonton TikTok ≥10 detik,
+completion TikTok ≥10%, skip rate IG <40%, serta saves, shares, dan followers naik.
+
 ## Resep viral yang dipasang di style ini
 
 | # | Ciri video viral | Cara style-08 menerapkannya |
@@ -29,7 +82,7 @@ python voice.py konten\progres-angkatan.json             # suara ElevenLabs (key
 | 2 | Satu gimik visual yang dipakai terus | Label melayang (`tag`) di atas kepala: muncul dengan pop, berganti teks (bump + ding), angka berhitung (`counter`), tetap di dalam layar & tidak saling tumpuk |
 | 3 | Alur emosi naik-turun | Ekspresi, warna label (emas/merah/hijau/teal), dan SFX mengikuti alur; `MOOD` dipakai musik kalau `"backsound": true` |
 | 4 | Produk = senjata tokoh, namanya disembunyikan | Fitur ditampilkan di layar HP/laptop (`ui` kind `hp` / `laptop`); `"cta": {"mode": "kepo"}` menyembunyikan nama sampai CTA |
-| 5 | CTA pancing komentar | Kartu "Mau tau nama aplikasinya? Komen SKRIPSI" + pertanyaan "Label di atas kepalamu sekarang apa?" |
+| 5 | CTA pancing komentar | Pertanyaan terbuka yang jawabannya bervariasi + janji episode besok (lihat eksperimen retensi di atas). JANGAN "Komen SKRIPSI" satu kata massal — pola komentar identik massal itu yang paling mungkin memicu banned @dosenkubiz (3 Des 2026) |
 | 6 | Potongan cepat, kamera bergerak, subtitle 1–2 kata | Shot rata-rata ≤ 2,6 dtk (terpanjang ≤ 4,5), setiap shot punya gerak kamera, 60 fps, subtitle besar bergaris di tengah bawah, angka/kata kapital berwarna emas |
 | 8 | Narasi cepat & tidak pernah hening | `"voice_speed": 1.2` (≥ 5,2 suku kata/dtk, nada tetap), `"jeda": 0.1` antar kalimat, `"jeda_dalam": 0.14` memadatkan jeda di dalam kalimat, musik + efek mengisi sisa celah |
 | 7 | Tokoh arketipe | Satpam, teman santai yang ternyata sudah Bab 4, yang suka ngeluh tapi sudah sempro, dosen tegas |
@@ -58,9 +111,10 @@ nada), ding, "wah-wah" turun untuk kabar buruk, notifikasi, stempel, hentakan, k
 
 ## Mode CTA
 
-- `"mode": "kepo"` (default): nama aplikasi tidak tampil di video, footer hanya "cerita fiksi". Kartu akhir:
-  "Mau tau nama aplikasinya? Komen SKRIPSI, nanti aku kirim link-nya". **Wajib** balas komentar (manual atau
-  auto-DM) dan pasang dosenku.biz.id di bio / komentar yang disematkan.
+- `"mode": "kepo"`: nama aplikasi tidak tampil di video, footer hanya "cerita fiksi". **Jangan dipakai
+  untuk Dosenku**: kartu "Komen SKRIPSI" meminta komentar satu kata identik secara massal, pola yang
+  paling mungkin memicu banned permanen @dosenkubiz pada 3 Des 2026. Produksi harian Dosenku memakai
+  CTA terbuka/seri seperti di bagian eksperimen retensi di atas.
 - `"mode": "terbuka"`: watermark "Dosenku" di kiri atas, footer dari `cta.footer`, kartu akhir "Coba gratis di
   dosenku.biz.id". Pakai ini untuk platform tanpa DM atau kalau tidak sempat membalas komentar. Ganti juga
   kalimat narasi terakhir (mis. "Coba gratis di Dosenku, lalu komen label kamu sekarang.") supaya cocok.
